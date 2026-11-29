@@ -4,6 +4,7 @@ import Image from "next/image";
 type Props = {
   title: string;
   slug: string;
+  // status: string;
   description: string;
   tags: string[];
   coverImage: string;
@@ -32,9 +33,7 @@ export default function BlogCard(blog: Props) {
           <div className="flex justify-between gap-3">
             <h2 className="text-xl font-semibold">{blog.title}</h2>
 
-            {blog.status === "draft" && (
-              <span className="text-xs text-yellow-600">Draft</span>
-            )}
+           
           </div>
 
           <p className="text-sm text-muted-foreground line-clamp-3">
