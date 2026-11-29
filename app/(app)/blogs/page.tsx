@@ -34,15 +34,15 @@ export default async function BlogsPage() {
           </h1>
 
           <p className="text-neutral-600 mt-5 max-w-xl">
-            Investigations, methodologies, tools and
-            perspectives from the cybersecurity community.
+            Investigations, methodologies, tools and perspectives from the
+            cybersecurity community.
           </p>
         </div>
       </section>
 
       <section className="max-w-6xl mx-auto px-5 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {blogs.map(blog => (
+          {blogs.map((blog) => (
             <article key={blog.id}>
               <BlogCard {...blog} />
             </article>

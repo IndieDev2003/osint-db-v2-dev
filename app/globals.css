@@ -63,7 +63,6 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-
 /* =========================================
    LIGHT THEME
 ========================================= */
@@ -117,7 +116,6 @@
   --foreground: oklch(0.153 0.006 107.1);
 }
 
-
 /* =========================================
    DARK THEME
 ========================================= */
@@ -169,7 +167,6 @@
   --sidebar-ring: oklch(0.58 0.031 107.3);
 }
 
-
 /* =========================================
    GLOBAL BASE STYLES
 ========================================= */
@@ -200,7 +197,6 @@
   }
 }
 
-
 /* =========================================
    TIPTAP EDITOR
 ========================================= */
@@ -224,17 +220,15 @@
   outline: none;
 }
 
-.blog-editor-content>*+* {
+.blog-editor-content > * + * {
   margin-top: 1.25rem;
 }
-
 
 /* Editor paragraphs */
 
 .blog-editor-content p {
   margin-bottom: 1rem;
 }
-
 
 /* Editor headings */
 
@@ -272,7 +266,6 @@
   margin-bottom: 0.75rem;
 }
 
-
 /* Editor lists */
 
 .blog-editor-content ul:not([data-type="taskList"]) {
@@ -288,7 +281,6 @@
 .blog-editor-content li {
   margin: 0.4rem 0;
 }
-
 
 /* Editor task lists */
 
@@ -307,11 +299,10 @@
   margin-top: 0.35rem;
 }
 
-.blog-editor-content ul[data-type="taskList"] li>div {
+.blog-editor-content ul[data-type="taskList"] li > div {
   flex: 1;
   min-width: 0;
 }
-
 
 /* Editor blockquotes */
 
@@ -322,7 +313,6 @@
   margin: 2rem 0;
   background: #f5f5f4;
 }
-
 
 /* Editor code blocks */
 
@@ -348,14 +338,13 @@
   white-space: pre;
 }
 
-.blog-editor-content :not(pre)>code {
+.blog-editor-content :not(pre) > code {
   font-family: monospace;
   background: #eae8e3;
   padding: 0.15rem 0.35rem;
   border-radius: 4px;
   font-size: 0.875em;
 }
-
 
 /* Editor images */
 
@@ -367,7 +356,6 @@
   border-radius: 8px;
   margin: 2rem auto;
 }
-
 
 /* Editor tables */
 
@@ -403,7 +391,6 @@
   background: #e8f0fe;
 }
 
-
 /* Editor horizontal rule */
 
 .blog-editor-content hr {
@@ -411,7 +398,6 @@
   border-top: 1px solid #dedede;
   margin: 2.5rem 0;
 }
-
 
 /* Editor links */
 
@@ -421,13 +407,11 @@
   text-underline-offset: 3px;
 }
 
-
 /* Editor selection */
 
 .blog-editor-content ::selection {
   background: #bfdbfe;
 }
-
 
 /* =========================================
    PUBLISHED BLOG ARTICLE
@@ -445,17 +429,15 @@
   word-break: normal;
 }
 
-.blog-content>*+* {
+.blog-content > * + * {
   margin-top: 1.25rem;
 }
-
 
 /* Article paragraphs */
 
 .blog-content p {
   margin-bottom: 1.25rem;
 }
-
 
 /* Article headings */
 
@@ -498,7 +480,6 @@
   margin: 1.5rem 0 0.75rem;
 }
 
-
 /* Article lists */
 
 .blog-content ul:not([data-type="taskList"]) {
@@ -514,7 +495,6 @@
 .blog-content li {
   margin-bottom: 0.5rem;
 }
-
 
 /* Article task lists */
 
@@ -533,11 +513,10 @@
   margin-top: 0.35rem;
 }
 
-.blog-content ul[data-type="taskList"] li>div {
+.blog-content ul[data-type="taskList"] li > div {
   flex: 1;
   min-width: 0;
 }
-
 
 /* Article blockquotes */
 
@@ -550,7 +529,6 @@
   background: #f5f5f4;
   color: #666;
 }
-
 
 /* Article code blocks */
 
@@ -579,14 +557,13 @@
   font-family: monospace;
 }
 
-.blog-content :not(pre)>code {
+.blog-content :not(pre) > code {
   background: #eae8e3;
   padding: 0.15rem 0.35rem;
   border-radius: 4px;
   font-size: 0.875em;
   font-family: monospace;
 }
-
 
 /* Article images */
 
@@ -599,7 +576,6 @@
 
   border-radius: 8px;
 }
-
 
 /* Article tables */
 
@@ -632,7 +608,6 @@
   font-weight: 600;
 }
 
-
 /* Article links */
 
 .blog-content a {
@@ -645,7 +620,6 @@
   color: #1d4ed8;
 }
 
-
 /* Article horizontal rule */
 
 .blog-content hr {
@@ -654,13 +628,11 @@
   margin: 2.5rem 0;
 }
 
-
 /* =========================================
    TABLET RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 768px) {
-
   .blog-editor-content {
     min-height: 450px;
     padding: 1.5rem 1.25rem;
@@ -671,16 +643,13 @@
     font-size: 15px;
     line-height: 1.85;
   }
-
 }
-
 
 /* =========================================
    MOBILE RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 640px) {
-
   .blog-editor-content {
     min-height: 350px;
     padding: 1rem;
@@ -710,9 +679,7 @@
     font-size: 15px;
     line-height: 1.8;
   }
-
 }
-
 
 /* =========================================
    ACCESSIBILITY
@@ -727,7 +694,6 @@
   outline-offset: 3px;
   border-radius: 2px;
 }
-
 
 /* =========================================
    REDUCED MOTION

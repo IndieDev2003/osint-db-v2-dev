@@ -1,15 +1,13 @@
-import React from 'react'
+import React from "react";
 
 type Props = {
-    username: '',
-    email: '',
-    url:''
+  username: "";
+  email: "";
+  url: "";
+};
+
+function ResetPassword({ username, email, url }: Props) {
+  return <div>ResetPassword</div>;
 }
 
-function ResetPassword({username,email,url}: Props) {
-  return (
-    <div>ResetPassword</div>
-  )
-}
-
-export default ResetPassword
+export default ResetPassword;

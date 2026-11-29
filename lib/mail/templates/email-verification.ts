@@ -6,10 +6,7 @@ interface EmailVerificationProps {
   url: string;
 }
 
-export function emailVerificationEmail({
-  name,
-  url,
-}: EmailVerificationProps) {
+export function emailVerificationEmail({ name, url }: EmailVerificationProps) {
   const greeting = name ? `Hello ${name},` : "Hello,";
 
   return {

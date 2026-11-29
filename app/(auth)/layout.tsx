@@ -1,18 +1,20 @@
-import { Metadata } from 'next'
-import React, { ReactNode } from 'react'
+import { Metadata } from "next";
+import React, { ReactNode } from "react";
 
 type Props = {
-    children: ReactNode
-}
+  children: ReactNode;
+};
 
 export const metadata: Metadata = {
-    title:'Auth'
-}
+  title: "Auth",
+};
 
 function AuthLayout({ children }: Props) {
-    return (
-        <div className='h-screen w-full flex items-center justify-center'>{children}</div>
-    )
+  return (
+    <div className="h-screen w-full flex items-center justify-center">
+      {children}
+    </div>
+  );
 }
 
-export default AuthLayout
+export default AuthLayout;

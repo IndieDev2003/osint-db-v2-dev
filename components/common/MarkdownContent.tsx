@@ -2,12 +2,13 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 type Props = {
-    content: string;
+  content: string;
 };
 
 export default function MarkdownContent({ content }: Props) {
-    return (
-        <div className="
+  return (
+    <div
+      className="
             article-content
             prose prose-neutral
             max-w-none
@@ -49,48 +50,47 @@ export default function MarkdownContent({ content }: Props) {
             dark:prose-invert
             dark:prose-headings:text-white
             dark:prose-p:text-neutral-300
-        ">
-            <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                    a: ({ href, children }) => (
-                        <a
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {children}
-                        </a>
-                    ),
+        "
+    >
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          a: ({ href, children }) => (
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              {children}
+            </a>
+          ),
 
-                    img: ({ src, alt }) => (
-                        <figure className="my-9">
-                            <img
-                                src={src || ""}
-                                alt={alt || "Article illustration"}
-                                loading="lazy"
-                                className="w-full rounded-lg object-cover"
-                            />
+          img: ({ src, alt }) => (
+            <figure className="my-9">
+              <img
+                src={src || ""}
+                alt={alt || "Article illustration"}
+                loading="lazy"
+                className="w-full rounded-lg object-cover"
+              />
 
-                            {alt && (
-                                <figcaption className="
+              {alt && (
+                <figcaption
+                  className="
                                     text-center text-xs
                                     text-neutral-500 mt-3
                                     not-italic
-                                ">
-                                    {alt}
-                                </figcaption>
-                            )}
-                        </figure>
-                    ),
+                                "
+                >
+                  {alt}
+                </figcaption>
+              )}
+            </figure>
+          ),
 
-                    hr: () => (
-                        <hr className="my-12 border-neutral-200 dark:border-neutral-800" />
-                    ),
-                }}
-            >
-                {content}
-            </ReactMarkdown>
-        </div>
-    );
+          hr: () => (
+            <hr className="my-12 border-neutral-200 dark:border-neutral-800" />
+          ),
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
+  );
 }

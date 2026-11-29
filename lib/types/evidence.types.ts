@@ -1,0 +1,20 @@
+type Evidence = {
+  _id: string;
+  caseId: string;
+  personId: string;
+  title: string;
+  description: string;
+  type: "document" | "image" | "video" | "url" | "other";
+  source: string;
+  sourceUrl: string;
+  attachment: any;
+  fileUrl: string | null;
+  fileHash: string | null;
+  mimeType: string | null;
+  fileSize: number | null;
+  status: "verified" | "unverified" | "under_review";
+  tags: string[];
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+};

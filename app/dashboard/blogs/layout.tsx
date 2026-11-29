@@ -1,20 +1,18 @@
-import { Card, CardContent } from '@/components/ui/card'
-import React, { ReactNode } from 'react'
+import { Card, CardContent } from "@/components/ui/card";
+import React, { ReactNode } from "react";
 
 type Props = {
-    children:ReactNode
-}
+  children: ReactNode;
+};
 
-function BlogsDashboardLayout({children}: Props) {
+function BlogsDashboardLayout({ children }: Props) {
   return (
-      <div>
-          <Card className='w-full min-h-screen'>
-              <CardContent>
-                  {children}
-              </CardContent>
-          </Card>
+    <div>
+      <Card className="w-full min-h-screen">
+        <CardContent>{children}</CardContent>
+      </Card>
     </div>
-  )
+  );
 }
 
-export default BlogsDashboardLayout
+export default BlogsDashboardLayout;

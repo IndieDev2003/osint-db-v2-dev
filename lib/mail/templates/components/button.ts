@@ -1,8 +1,11 @@
 export function emailButton(url: string, label: string) {
-    const safeUrl = url.replace(/&/g, "&amp;").replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const safeUrl = url
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 
-    return `
+  return `
     <table role="presentation" cellpadding="0" cellspacing="0">
       <tr>
         <td style="

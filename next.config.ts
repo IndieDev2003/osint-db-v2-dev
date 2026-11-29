@@ -1,10 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-
-  allowedDevOrigins: [
-    "osintengine.space"
-  ],
+  allowedDevOrigins: ["osintengine.space"],
   /* config options here */
   reactCompiler: true,
   turbopack: {

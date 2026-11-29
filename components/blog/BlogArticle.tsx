@@ -1,39 +1,39 @@
-
 import { BlogDocument } from "@/lib/types/blog.types";
 import BlogArticleActions from "./BlogArticleActions";
 
 type Props = {
-    blog: BlogDocument;
+  blog: BlogDocument;
 };
 
 export default function BlogArticle({ blog }: Props) {
-    const date = blog.publishedAt || blog.createdAt;
+  const date = blog.publishedAt || blog.createdAt;
 
-    const readingTime = Math.max(
-        1,
-        Math.ceil(
-            blog.contentHtml
-                .replace(/<[^>]*>/g, " ")
-                .split(/\s+/)
-                .filter(Boolean).length / 200
-        )
-    );
+  const readingTime = Math.max(
+    1,
+    Math.ceil(
+      blog.contentHtml
+        .replace(/<[^>]*>/g, " ")
+        .split(/\s+/)
+        .filter(Boolean).length / 200,
+    ),
+  );
 
-    return (
-        <main className="min-h-screen overflow-hidden bg-[#FAFAF8] text-[#191919]">
-
-            {/* Hero */}
-            <header className="
+  return (
+    <main className="min-h-screen overflow-hidden bg-[#FAFAF8] text-[#191919]">
+      {/* Hero */}
+      <header
+        className="
                 border-b border-black/5
                 bg-[#F3F2EE]
                 px-4 sm:px-6
                 py-14 sm:py-20 lg:py-24
-            ">
-                <div className="mx-auto w-full max-w-5xl text-center">
-
-                    {/* Category */}
-                    <div className="mb-5 sm:mb-7">
-                        <span className="
+            "
+      >
+        <div className="mx-auto w-full max-w-5xl text-center">
+          {/* Category */}
+          <div className="mb-5 sm:mb-7">
+            <span
+              className="
                             inline-block
                             bg-[#E6E4DE]
                             px-3 py-1.5
@@ -41,13 +41,15 @@ export default function BlogArticle({ blog }: Props) {
                             uppercase
                             tracking-[0.15em]
                             text-neutral-700
-                        ">
-                            {blog.tags[0] || "Research"}
-                        </span>
-                    </div>
+                        "
+            >
+              {blog.tags[0] || "Research"}
+            </span>
+          </div>
 
-                    {/* Title */}
-                    <h1 className="
+          {/* Title */}
+          <h1
+            className="
                         mx-auto
                         max-w-4xl
                         text-3xl
@@ -60,12 +62,14 @@ export default function BlogArticle({ blog }: Props) {
                         lg:text-6xl
                         lg:leading-[1.1]
                         lg:tracking-[-0.055em]
-                    ">
-                        {blog.title}
-                    </h1>
+                    "
+          >
+            {blog.title}
+          </h1>
 
-                    {/* Metadata */}
-                    <div className="
+          {/* Metadata */}
+          <div
+            className="
                         mx-auto
                         mt-6 sm:mt-8
                         flex max-w-2xl
@@ -75,35 +79,35 @@ export default function BlogArticle({ blog }: Props) {
                         gap-x-3 gap-y-2
                         text-[11px] sm:text-xs
                         text-neutral-500
-                    ">
-                        <time dateTime={date.toISOString()}>
-                            {date.toLocaleDateString("en-IN", {
-                                day: "numeric",
-                                month: "long",
-                                year: "numeric",
-                            })}
-                        </time>
+                    "
+          >
+            <time dateTime={date.toISOString()}>
+              {date.toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </time>
 
-                        <span aria-hidden="true">•</span>
+            <span aria-hidden="true">•</span>
 
-                        <span>{blog.authorName}</span>
+            <span>{blog.authorName}</span>
 
-                        <span aria-hidden="true">•</span>
+            <span aria-hidden="true">•</span>
 
-                        <span>{readingTime} min read</span>
-                    </div>
+            <span>{readingTime} min read</span>
+          </div>
 
-                    {/* Actions */}
-                    <div className="mt-6 sm:mt-8">
-                        <BlogArticleActions />
-                    </div>
+          {/* Actions */}
+          <div className="mt-6 sm:mt-8">
+            <BlogArticleActions />
+          </div>
+        </div>
+      </header>
 
-                </div>
-            </header>
-
-
-            {/* Article */}
-            <article className="
+      {/* Article */}
+      <article
+        className="
                 mx-auto
                 w-full
                 max-w-[800px]
@@ -113,32 +117,33 @@ export default function BlogArticle({ blog }: Props) {
                 sm:py-14
                 md:py-16
                 lg:px-8
-            ">
-
-                {/* Description */}
-                {blog.blogDescription && (
-                    <p className="
+            "
+      >
+        {/* Description */}
+        {blog.blogDescription && (
+          <p
+            className="
                         mb-8 sm:mb-10
                         text-base
                         leading-[1.8]
                         text-neutral-700
                         sm:text-lg
                         md:text-xl
-                    ">
-                        {blog.blogDescription}
-                    </p>
-                )}
+                    "
+          >
+            {blog.blogDescription}
+          </p>
+        )}
 
-
-                {/* Cover Image */}
-                {blog.coverImage && (
-                    <figure className="mb-10 sm:mb-14">
-                        <img
-                            src={blog.coverImage}
-                            alt={blog.title}
-                            loading="eager"
-                            fetchPriority="high"
-                            className="
+        {/* Cover Image */}
+        {blog.coverImage && (
+          <figure className="mb-10 sm:mb-14">
+            <img
+              src={blog.coverImage}
+              alt={blog.title}
+              loading="eager"
+              fetchPriority="high"
+              className="
                                 aspect-[16/10]
                                 sm:aspect-[16/9]
                                 w-full
@@ -146,14 +151,13 @@ export default function BlogArticle({ blog }: Props) {
                                 rounded-md sm:rounded-lg
                                 object-cover
                             "
-                        />
-                    </figure>
-                )}
+            />
+          </figure>
+        )}
 
-
-                {/* Article Content */}
-                <div
-                    className="
+        {/* Article Content */}
+        <div
+          className="
                         blog-content
                         w-full
                         min-w-0
@@ -164,24 +168,25 @@ export default function BlogArticle({ blog }: Props) {
                         sm:text-base
                         sm:leading-[1.9]
                     "
-                    dangerouslySetInnerHTML={{
-                        __html: blog.contentHtml,
-                    }}
-                />
+          dangerouslySetInnerHTML={{
+            __html: blog.contentHtml,
+          }}
+        />
 
-
-                {/* Article Tags */}
-                {blog.tags.length > 0 && (
-                    <footer className="
+        {/* Article Tags */}
+        {blog.tags.length > 0 && (
+          <footer
+            className="
                         mt-12 sm:mt-16
                         border-t border-neutral-200
                         pt-7 sm:pt-8
-                    ">
-                        <div className="flex flex-wrap gap-2">
-                            {blog.tags.map(tag => (
-                                <span
-                                    key={tag}
-                                    className="
+                    "
+          >
+            <div className="flex flex-wrap gap-2">
+              {blog.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="
                                         rounded-sm
                                         bg-[#EEEDE9]
                                         px-3 py-1.5
@@ -190,16 +195,14 @@ export default function BlogArticle({ blog }: Props) {
                                         transition-colors
                                         hover:bg-[#E2E0DA]
                                     "
-                                >
-                                    #{tag}
-                                </span>
-                            ))}
-                        </div>
-                    </footer>
-                )}
-
-            </article>
-
-        </main>
-    );
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          </footer>
+        )}
+      </article>
+    </main>
+  );
 }

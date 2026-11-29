@@ -1,18 +1,18 @@
-import { Card, CardContent } from '@/components/ui/card'
-import React from 'react'
+import { Card, CardContent } from "@/components/ui/card";
+import React from "react";
 
-type Props = {}
+type Props = {};
 
-function WpAdminPage({ }: Props) {
-    return (
-        <div>
-            <Card>
-                <CardContent>
-                    <h2>You Dumb Person Pay If you want access</h2>
-                </CardContent>
-            </Card>
-        </div>
-    )
+function WpAdminPage({}: Props) {
+  return (
+    <div>
+      <Card>
+        <CardContent>
+          <h2>You Dumb Person Pay If you want access</h2>
+        </CardContent>
+      </Card>
+    </div>
+  );
 }
 
-export default WpAdminPage
+export default WpAdminPage;

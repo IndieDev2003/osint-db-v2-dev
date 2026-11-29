@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 
-const oxanium = Oxanium({subsets:['latin'],variable:'--font-sans'});
+const oxanium = Oxanium({ subsets: ["latin"], variable: "--font-sans" });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,8 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     title: `${SITE_NAME} | OSINT & Cybersecurity Research`,
-    description:
-      "Research, investigate and share cybersecurity knowledge.",
+    description: "Research, investigate and share cybersecurity knowledge.",
     url: SITE_URL,
   },
 
@@ -48,12 +47,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased dark", geistSans.variable, geistMono.variable, "font-sans", oxanium.variable)}
+      data-scoll-behaviour="smooth"
+      className={cn(
+        "h-full",
+     
+        geistSans.variable,
+        geistMono.variable,
+        "font-sans",
+        oxanium.variable,
+      )}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex dark flex-col">
         {children}
-        <Toaster richColors position="top-right"/>
+        <Toaster richColors position="top-right" />
       </body>
     </html>
   );

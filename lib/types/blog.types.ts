@@ -2,30 +2,29 @@ import type { ObjectId } from "mongodb";
 
 export type BlogStatus = "draft" | "published";
 
-
 export type BlogDocument = {
-    _id?: ObjectId;
+  _id?: ObjectId;
 
-    title: string;
-    slug: string;
+  title: string;
+  slug: string;
 
-    seoTitle: string;
-    seoDescription: string;
+  seoTitle: string;
+  seoDescription: string;
 
-    blogDescription: string;
+  blogDescription: string;
 
-    contentHtml: string;
+  contentHtml: string;
 
-    tags: string[];
+  tags: string[];
 
-    coverImage: string;
+  coverImage: string;
 
-    authorId: string;
-    authorName: string;
+  authorId: string;
+  authorName: string;
 
-    status: BlogStatus;
+  status: BlogStatus;
 
-    publishedAt?: Date;
-    createdAt: Date;
-    updatedAt: Date;
+  publishedAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
 };

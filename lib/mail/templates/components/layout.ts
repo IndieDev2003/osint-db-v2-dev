@@ -1,17 +1,17 @@
 interface EmailLayoutProps {
-    title: string;
-    preview: string;
-    content: string;
-    footer?: string;
+  title: string;
+  preview: string;
+  content: string;
+  footer?: string;
 }
 
 export function emailLayout({
-    title,
-    preview,
-    content,
-    footer = "This is an automated email. Please do not reply.",
+  title,
+  preview,
+  content,
+  footer = "This is an automated email. Please do not reply.",
 }: EmailLayoutProps) {
-    return `
+  return `
     <!DOCTYPE html>
     <html lang="en">
       <head>

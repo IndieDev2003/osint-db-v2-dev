@@ -1,17 +1,17 @@
-import BlogHeader from '@/components/common/BlogHeader'
-import React, { ReactNode } from 'react'
+import BlogHeader from "@/components/common/BlogHeader";
+import React, { ReactNode } from "react";
 
 type Props = {
-    children: ReactNode
-}
+  children: ReactNode;
+};
 
 function BlogLayout({ children }: Props) {
-    return (
-        <main className=''>
-            <BlogHeader/>
-            {children}
-        </main>
-    )
+  return (
+    <main className="">
+      <BlogHeader />
+      {children}
+    </main>
+  );
 }
 
-export default BlogLayout
+export default BlogLayout;

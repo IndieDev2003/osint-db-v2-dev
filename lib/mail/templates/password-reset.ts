@@ -6,13 +6,8 @@ interface PasswordResetEmailProps {
   token: string;
 }
 
-export function passwordResetEmail({
-  name,
-  token,
-}: PasswordResetEmailProps) {
-  const greeting = name
-    ? `Hello ${name},`
-    : "Hello,";
+export function passwordResetEmail({ name, token }: PasswordResetEmailProps) {
+  const greeting = name ? `Hello ${name},` : "Hello,";
 
   return {
     subject: "Reset your OSINT ENGINE password",
@@ -24,7 +19,7 @@ We received a request to reset your OSINT ENGINE account password.
 
 Use the following link to create a new password:
 
-${process.env.BETTER_AUTH_URL! as string + '/reset-password/' + token}
+${(process.env.BETTER_AUTH_URL! as string) + "/reset-password/" + token}
 
 This link expires in one hour and can only be used once.
 
@@ -65,7 +60,7 @@ Investigation Management Platform
         </p>
 
         <div style="margin: 28px 0;">
-          ${emailButton(process.env.BETTER_AUTH_URL! as string + '/reset-password/' + token, "Reset Password")}
+          ${emailButton((process.env.BETTER_AUTH_URL! as string) + "/reset-password/" + token, "Reset Password")}
         </div>
 
         <p style="
