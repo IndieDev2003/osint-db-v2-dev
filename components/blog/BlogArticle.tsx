@@ -1,3 +1,4 @@
+
 import type { BlogDocument } from "@/lib/types/blog.types";
 import BlogArticleActions from "./BlogArticleActions";
 
@@ -18,191 +19,202 @@ export default function BlogArticle({ blog }: Props) {
     ),
   );
 
+  const formattedDate = date.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
   return (
-    <main className="min-h-screen overflow-hidden bg-[#FAFAF8] text-[#191919]">
-      {/* Hero */}
-      <header
-        className="
-                border-b border-black/5
-                bg-[#F3F2EE]
-                px-4 sm:px-6
-                py-14 sm:py-20 lg:py-24
-            "
-      >
-        <div className="mx-auto w-full max-w-5xl text-center">
+    <div className="w-full bg-[#F7F7F2] text-[#171914]">
+      {/* Article header */}
+      <header className="px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-16 lg:pb-20">
+        <div className="mx-auto max-w-5xl">
           {/* Category */}
-          <div className="mb-5 sm:mb-7">
-            <span
-              className="
-                            inline-block
-                            bg-[#E6E4DE]
-                            px-3 py-1.5
-                            text-[10px] sm:text-xs
-                            uppercase
-                            tracking-[0.15em]
-                            text-neutral-700
-                        "
-            >
+          <div className="mb-8 flex items-center justify-center gap-3">
+            <span className="h-2 w-2 rounded-full bg-[#B5ED55]" />
+
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-600">
               {blog.tags[0] || "Research"}
+            </span>
+
+            <span className="h-px w-8 bg-neutral-300" />
+
+            <span className="text-[11px] font-medium uppercase tracking-[0.15em] text-neutral-400">
+              OSINT Engine Journal
             </span>
           </div>
 
           {/* Title */}
-          <h1
-            className="
-                        mx-auto
-                        max-w-4xl
-                        text-3xl
-                        font-semibold
-                        leading-[1.15]
-                        tracking-[-0.045em]
-                        break-words
-                        sm:text-4xl
-                        md:text-5xl
-                        lg:text-6xl
-                        lg:leading-[1.1]
-                        lg:tracking-[-0.055em]
-                    "
-          >
+          <h1 className="mx-auto max-w-5xl text-center text-[clamp(2.5rem,7vw,5.75rem)] font-semibold leading-[0.99] tracking-[-0.065em] [overflow-wrap:anywhere]">
             {blog.title}
           </h1>
 
+          {/* Description */}
+          {blog.blogDescription && (
+            <p className="mx-auto mt-8 max-w-2xl text-center text-base leading-8 text-neutral-600 sm:text-lg sm:leading-9">
+              {blog.blogDescription}
+            </p>
+          )}
+
           {/* Metadata */}
-          <div
-            className="
-                        mx-auto
-                        mt-6 sm:mt-8
-                        flex max-w-2xl
-                        flex-wrap
-                        items-center
-                        justify-center
-                        gap-x-3 gap-y-2
-                        text-[11px] sm:text-xs
-                        text-neutral-500
-                    "
-          >
+          <div className="mx-auto mt-9 flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs text-neutral-500">
+            <div className="flex items-center gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E8E9DF] text-xs font-semibold text-neutral-700">
+                {blog.authorName?.charAt(0)?.toUpperCase() || "A"}
+              </span>
+
+              <span className="font-medium text-neutral-800">
+                {blog.authorName}
+              </span>
+            </div>
+
+            <span className="hidden h-1 w-1 rounded-full bg-neutral-300 sm:block" />
+
             <time dateTime={date.toISOString()}>
-              {date.toLocaleDateString("en-IN", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
+              {formattedDate}
             </time>
 
-            <span aria-hidden="true">•</span>
-
-            <span>{blog.authorName}</span>
-
-            <span aria-hidden="true">•</span>
+            <span className="hidden h-1 w-1 rounded-full bg-neutral-300 sm:block" />
 
             <span>{readingTime} min read</span>
           </div>
 
-          {/* Actions */}
-          <div className="mt-6 sm:mt-8">
+          {/* Article actions */}
+          <div className="mt-8 flex justify-center">
             <BlogArticleActions />
           </div>
         </div>
       </header>
 
-      {/* Article */}
-      <article
-        className="
-                mx-auto
-                w-full
-                max-w-[800px]
-                px-4
-                py-10
-                sm:px-6
-                sm:py-14
-                md:py-16
-                lg:px-8
-            "
-      >
-        {/* Description */}
-        {blog.blogDescription && (
-          <p
-            className="
-                        mb-8 sm:mb-10
-                        text-base
-                        leading-[1.8]
-                        text-neutral-700
-                        sm:text-lg
-                        md:text-xl
-                    "
-          >
-            {blog.blogDescription}
-          </p>
-        )}
-
-        {/* Cover Image */}
-        {blog.coverImage && (
-          <figure className="mb-10 sm:mb-14">
+      {/* Cover image */}
+      {blog.coverImage && (
+        <section className="px-4 sm:px-8">
+          <figure className="mx-auto max-w-6xl overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#EAEAE3] sm:rounded-[28px]">
             <img
               src={blog.coverImage}
-              alt={blog.title}
+              alt={`Cover image for ${blog.title}`}
               loading="eager"
               fetchPriority="high"
-              className="
-                                aspect-[16/10]
-                                sm:aspect-[16/9]
-                                w-full
-                                max-h-[520px]
-                                rounded-md sm:rounded-lg
-                                object-cover
-                            "
+              className="aspect-[16/10] max-h-[680px] w-full object-cover sm:aspect-[16/9]"
             />
           </figure>
-        )}
+        </section>
+      )}
 
-        {/* Article Content */}
-        <div
-          className="
-                        blog-content
-                        w-full
-                        min-w-0
-                        break-words
-                        text-[15px]
-                        leading-[1.85]
-                        text-neutral-800
-                        sm:text-base
-                        sm:leading-[1.9]
-                    "
-          dangerouslySetInnerHTML={{
-            __html: blog.contentHtml,
-          }}
-        />
+      {/* Article body */}
+      <section className="px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20">
+        <div className="mx-auto  max-w-6xl ">
+         
 
-        {/* Article Tags */}
-        {blog.tags.length > 0 && (
-          <footer
-            className="
-                        mt-12 sm:mt-16
-                        border-t border-neutral-200
-                        pt-7 sm:pt-8
-                    "
-          >
-            <div className="flex flex-wrap gap-2">
-              {blog.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="
-                                        rounded-sm
-                                        bg-[#EEEDE9]
-                                        px-3 py-1.5
-                                        text-xs
-                                        text-neutral-700
-                                        transition-colors
-                                        hover:bg-[#E2E0DA]
-                                    "
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </footer>
-        )}
-      </article>
-    </main>
+          {/* Main content */}
+          <article className="min-w-0">
+            <div
+              className="
+                blog-content
+                w-full min-w-0
+                break-words
+                text-[16px] leading-[1.9] text-[#343630]
+                sm:text-[17px] sm:leading-[1.95]
+
+                [&_h1]:mb-6 [&_h1]:mt-12 [&_h1]:text-3xl
+                [&_h1]:font-semibold [&_h1]:leading-tight
+                [&_h1]:tracking-tight [&_h1]:text-[#171914]
+
+                [&_h2]:mb-5 [&_h2]:mt-14 [&_h2]:text-2xl
+                [&_h2]:font-semibold [&_h2]:leading-tight
+                [&_h2]:tracking-tight [&_h2]:text-[#171914]
+                sm:[&_h2]:text-3xl
+
+                [&_h3]:mb-4 [&_h3]:mt-10 [&_h3]:text-xl
+                [&_h3]:font-semibold [&_h3]:tracking-tight
+                [&_h3]:text-[#171914]
+
+                [&_p]:mb-6
+
+                [&_a]:font-medium [&_a]:text-[#526E20]
+                [&_a]:underline [&_a]:decoration-[#B5ED55]
+                [&_a]:underline-offset-4
+
+                [&_strong]:font-semibold [&_strong]:text-[#171914]
+
+                [&_ul]:mb-7 [&_ul]:ml-6 [&_ul]:list-disc
+                [&_ul]:space-y-2
+
+                [&_ol]:mb-7 [&_ol]:ml-6 [&_ol]:list-decimal
+                [&_ol]:space-y-2
+
+                [&_li]:pl-1
+
+                [&_blockquote]:my-10
+                [&_blockquote]:border-l-4
+                [&_blockquote]:border-[#B5ED55]
+                [&_blockquote]:bg-[#EFEEE8]
+                [&_blockquote]:px-6 [&_blockquote]:py-5
+                [&_blockquote]:text-lg
+                [&_blockquote]:italic
+                [&_blockquote]:text-neutral-700
+
+                [&_img]:my-10 [&_img]:h-auto
+                [&_img]:max-w-full [&_img]:rounded-xl
+
+                [&_hr]:my-12 [&_hr]:border-neutral-200
+
+                [&_pre]:my-8 [&_pre]:max-w-full
+                [&_pre]:overflow-x-auto [&_pre]:rounded-2xl
+                [&_pre]:bg-[#191C17] [&_pre]:p-5
+                [&_pre]:text-sm [&_pre]:leading-7
+                [&_pre]:text-[#E8EDE1]
+
+                [&_code]:rounded [&_code]:bg-[#EAEAE3]
+                [&_code]:px-1.5 [&_code]:py-0.5
+                [&_code]:font-mono [&_code]:text-[0.9em]
+                [&_code]:text-[#39452A]
+
+                [&_pre_code]:bg-transparent
+                [&_pre_code]:p-0 [&_pre_code]:text-inherit
+
+                [&_table]:my-8 [&_table]:w-full
+                [&_table]:border-collapse [&_table]:text-sm
+
+                [&_th]:border [&_th]:border-neutral-300
+                [&_th]:bg-[#EAEAE3] [&_th]:p-3
+                [&_th]:text-left [&_th]:font-semibold
+
+                [&_td]:border [&_td]:border-neutral-300
+                [&_td]:p-3
+
+                [&_iframe]:my-8 [&_iframe]:max-w-full
+              "
+              dangerouslySetInnerHTML={{
+                __html: blog.contentHtml,
+              }}
+            />
+
+            {/* Article footer */}
+            {blog.tags.length > 0 && (
+              <footer className="mt-16 border-t border-black/10 pt-8 sm:mt-20">
+                <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
+                  Filed under
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {blog.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-black/10 bg-white/60 px-4 py-2 text-xs font-medium text-neutral-700 transition-colors hover:border-[#B5ED55] hover:bg-[#EAF6D5]"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </footer>
+            )}
+          </article>
+
+         
+        </div>
+      </section>
+    </div>
   );
 }
