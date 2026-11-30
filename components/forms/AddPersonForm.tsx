@@ -1,26 +1,23 @@
-
 "use client";
 
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
-
 import {
-  UserRound,
-  Tags,
   FileText,
-  ShieldCheck,
   Loader2,
+  ShieldCheck,
+  Tags,
+  UserRound,
   X,
 } from "lucide-react";
-
-import { addPersonWithCaseId } from "@/lib/server/persons.server";
+import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
 
 import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Field, FieldLabel, FieldError } from "@/components/ui/field";
-import { Badge } from "@/components/ui/badge";
+import { addPersonWithCaseId } from "@/lib/server/persons.server";
 import { DrawerClose } from "../ui/drawer";
 
 type Props = {
@@ -42,22 +39,22 @@ const statusOptions: {
   value: PersonStatus;
   description: string;
 }[] = [
-    {
-      label: "Active",
-      value: "active",
-      description: "Currently relevant",
-    },
-    {
-      label: "Inactive",
-      value: "inactive",
-      description: "No longer active",
-    },
-    {
-      label: "Unknown",
-      value: "unknown",
-      description: "Not yet established",
-    },
-  ];
+  {
+    label: "Active",
+    value: "active",
+    description: "Currently relevant",
+  },
+  {
+    label: "Inactive",
+    value: "inactive",
+    description: "No longer active",
+  },
+  {
+    label: "Unknown",
+    value: "unknown",
+    description: "Not yet established",
+  },
+];
 
 function AddPersonForm({ caseId }: Props) {
   const queryClient = useQueryClient();
@@ -113,7 +110,7 @@ function AddPersonForm({ caseId }: Props) {
             value.tags
               .split(",")
               .map((tag) => tag.trim())
-              .filter(Boolean)
+              .filter(Boolean),
           ),
         ],
       };
@@ -141,9 +138,7 @@ function AddPersonForm({ caseId }: Props) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">
-              Personal Information
-            </h3>
+            <h3 className="text-sm font-semibold">Personal Information</h3>
             <p className="text-xs text-muted-foreground">
               Identify the person involved in this investigation.
             </p>
@@ -175,17 +170,12 @@ function AddPersonForm({ caseId }: Props) {
                 value={field.state.value}
                 disabled={isPending}
                 onBlur={field.handleBlur}
-                onChange={(e) =>
-                  field.handleChange(e.target.value)
-                }
+                onChange={(e) => field.handleChange(e.target.value)}
               />
 
-              {field.state.meta.isTouched &&
-                !field.state.meta.isValid && (
-                  <FieldError>
-                    {field.state.meta.errors.join(", ")}
-                  </FieldError>
-                )}
+              {field.state.meta.isTouched && !field.state.meta.isValid && (
+                <FieldError>{field.state.meta.errors.join(", ")}</FieldError>
+              )}
             </Field>
           )}
         </form.Field>
@@ -193,9 +183,7 @@ function AddPersonForm({ caseId }: Props) {
         <form.Field name="role">
           {(field) => (
             <Field>
-              <FieldLabel htmlFor={field.name}>
-                Role / Relationship
-              </FieldLabel>
+              <FieldLabel htmlFor={field.name}>Role / Relationship</FieldLabel>
 
               <Input
                 id={field.name}
@@ -204,9 +192,7 @@ function AddPersonForm({ caseId }: Props) {
                 value={field.state.value}
                 disabled={isPending}
                 onBlur={field.handleBlur}
-                onChange={(e) =>
-                  field.handleChange(e.target.value)
-                }
+                onChange={(e) => field.handleChange(e.target.value)}
               />
 
               <p className="text-xs text-muted-foreground">
@@ -225,9 +211,7 @@ function AddPersonForm({ caseId }: Props) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">
-              Investigation Status
-            </h3>
+            <h3 className="text-sm font-semibold">Investigation Status</h3>
             <p className="text-xs text-muted-foreground">
               Set the current status of this person.
             </p>
@@ -239,21 +223,19 @@ function AddPersonForm({ caseId }: Props) {
             <Field>
               <div className="grid grid-cols-3 gap-2">
                 {statusOptions.map((option) => {
-                  const selected =
-                    field.state.value === option.value;
+                  const selected = field.state.value === option.value;
 
                   return (
                     <button
                       key={option.value}
                       type="button"
                       disabled={isPending}
-                      onClick={() =>
-                        field.handleChange(option.value)
-                      }
-                      className={`rounded-lg border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected
+                      onClick={() => field.handleChange(option.value)}
+                      className={`rounded-lg border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                        selected
                           ? "border-primary bg-primary/5 ring-1 ring-primary"
                           : "border-border hover:bg-muted/50"
-                        }`}
+                      }`}
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-sm font-medium">
@@ -261,12 +243,13 @@ function AddPersonForm({ caseId }: Props) {
                         </span>
 
                         <span
-                          className={`size-2 rounded-full ${option.value === "active"
+                          className={`size-2 rounded-full ${
+                            option.value === "active"
                               ? "bg-green-500"
                               : option.value === "inactive"
                                 ? "bg-muted-foreground"
                                 : "bg-yellow-500"
-                            }`}
+                          }`}
                         />
                       </div>
 
@@ -290,9 +273,7 @@ function AddPersonForm({ caseId }: Props) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">
-              Additional Details
-            </h3>
+            <h3 className="text-sm font-semibold">Additional Details</h3>
             <p className="text-xs text-muted-foreground">
               Add relevant information and investigation notes.
             </p>
@@ -302,9 +283,7 @@ function AddPersonForm({ caseId }: Props) {
         <form.Field name="description">
           {(field) => (
             <Field>
-              <FieldLabel htmlFor={field.name}>
-                Description
-              </FieldLabel>
+              <FieldLabel htmlFor={field.name}>Description</FieldLabel>
 
               <Textarea
                 id={field.name}
@@ -315,9 +294,7 @@ function AddPersonForm({ caseId }: Props) {
                 value={field.state.value}
                 disabled={isPending}
                 onBlur={field.handleBlur}
-                onChange={(e) =>
-                  field.handleChange(e.target.value)
-                }
+                onChange={(e) => field.handleChange(e.target.value)}
               />
 
               <div className="flex justify-end">
@@ -338,9 +315,7 @@ function AddPersonForm({ caseId }: Props) {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">
-              Classification Tags
-            </h3>
+            <h3 className="text-sm font-semibold">Classification Tags</h3>
             <p className="text-xs text-muted-foreground">
               Add keywords to organize and find this person.
             </p>
@@ -363,9 +338,7 @@ function AddPersonForm({ caseId }: Props) {
                   value={field.state.value}
                   disabled={isPending}
                   onBlur={field.handleBlur}
-                  onChange={(e) =>
-                    field.handleChange(e.target.value)
-                  }
+                  onChange={(e) => field.handleChange(e.target.value)}
                 />
 
                 <p className="text-xs text-muted-foreground">
@@ -394,7 +367,7 @@ function AddPersonForm({ caseId }: Props) {
       {/* Actions */}
       <div className=" bottom-0 -mx-1 border-t  px-1 pb-1 pt-4">
         <div className="flex gap-2">
-          <DrawerClose >
+          <DrawerClose>
             <Button
               type="button"
               variant="outline"
@@ -406,11 +379,7 @@ function AddPersonForm({ caseId }: Props) {
             </Button>
           </DrawerClose>
 
-          <Button
-            type="submit"
-            className="flex-1"
-            disabled={isPending}
-          >
+          <Button type="submit" className="flex-1" disabled={isPending}>
             {isPending ? (
               <>
                 <Loader2 className="mr-2 size-4 animate-spin" />

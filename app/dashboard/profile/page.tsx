@@ -1,22 +1,3 @@
-
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-
-import UserAvatar from "./_components/UserAvatar";
-
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
-import Link from "next/link";
-
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -28,8 +9,20 @@ import {
   Mail,
   ShieldCheck,
   Users,
-  Image,
 } from "lucide-react";
+import { headers } from "next/headers";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { auth } from "@/lib/auth";
+import UserAvatar from "./_components/UserAvatar";
 
 async function UserProfilePage() {
   const session = await auth.api.getSession({
@@ -55,10 +48,10 @@ async function UserProfilePage() {
 
   const formattedDate = user.createdAt
     ? new Date(user.createdAt).toLocaleDateString("en-US", {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
-    })
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      })
     : "Not available";
 
   const statistics = [
@@ -142,9 +135,7 @@ async function UserProfilePage() {
                     <Mail className="size-3" />
                   )}
 
-                  {user.emailVerified
-                    ? "Email Verified"
-                    : "Email Not Verified"}
+                  {user.emailVerified ? "Email Verified" : "Email Not Verified"}
                 </Badge>
 
                 <Badge variant="outline">
@@ -161,12 +152,8 @@ async function UserProfilePage() {
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">
-                    Email Address
-                  </p>
-                  <p className="truncate text-sm font-medium">
-                    {user.email}
-                  </p>
+                  <p className="text-xs text-muted-foreground">Email Address</p>
+                  <p className="truncate text-sm font-medium">{user.email}</p>
                 </div>
               </div>
 
@@ -176,12 +163,8 @@ async function UserProfilePage() {
                 </div>
 
                 <div>
-                  <p className="text-xs text-muted-foreground">
-                    Member Since
-                  </p>
-                  <p className="text-sm font-medium">
-                    {formattedDate}
-                  </p>
+                  <p className="text-xs text-muted-foreground">Member Since</p>
+                  <p className="text-sm font-medium">{formattedDate}</p>
                 </div>
               </div>
             </div>
@@ -191,9 +174,7 @@ async function UserProfilePage() {
         {/* Workspace Statistics */}
         <section className="space-y-4">
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold">
-              Investigation Workspace
-            </h2>
+            <h2 className="text-lg font-semibold">Investigation Workspace</h2>
 
             <p className="text-sm text-muted-foreground">
               Access and manage your investigation resources.
@@ -217,18 +198,12 @@ async function UserProfilePage() {
                         <Icon className="size-5" />
                       </div>
 
-                      <Badge variant="outline">
-                        Workspace
-                      </Badge>
+                      <Badge variant="outline">Workspace</Badge>
                     </div>
 
-                    <CardTitle className="pt-2">
-                      {item.title}
-                    </CardTitle>
+                    <CardTitle className="pt-2">{item.title}</CardTitle>
 
-                    <CardDescription>
-                      {item.description}
-                    </CardDescription>
+                    <CardDescription>{item.description}</CardDescription>
                   </CardHeader>
 
                   <CardContent>
@@ -241,7 +216,6 @@ async function UserProfilePage() {
                         <Button
                           variant="ghost"
                           size="sm"
-
                           className="group-hover:text-primary"
                         >
                           Explore
@@ -265,9 +239,7 @@ async function UserProfilePage() {
               </div>
 
               <div>
-                <CardTitle className="text-base">
-                  Account Information
-                </CardTitle>
+                <CardTitle className="text-base">Account Information</CardTitle>
 
                 <CardDescription>
                   Basic information associated with your account.
@@ -278,25 +250,17 @@ async function UserProfilePage() {
 
           <CardContent className="space-y-4">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-sm text-muted-foreground">
-                Full Name
-              </span>
+              <span className="text-sm text-muted-foreground">Full Name</span>
 
-              <span className="text-sm font-medium">
-                {user.name}
-              </span>
+              <span className="text-sm font-medium">{user.name}</span>
             </div>
 
             <div className="h-px bg-border" />
 
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-sm text-muted-foreground">
-                Email
-              </span>
+              <span className="text-sm text-muted-foreground">Email</span>
 
-              <span className="text-sm font-medium">
-                {user.email}
-              </span>
+              <span className="text-sm font-medium">{user.email}</span>
             </div>
 
             <div className="h-px bg-border" />
@@ -306,9 +270,7 @@ async function UserProfilePage() {
                 Email Verification
               </span>
 
-              <Badge
-                variant={user.emailVerified ? "default" : "secondary"}
-              >
+              <Badge variant={user.emailVerified ? "default" : "secondary"}>
                 {user.emailVerified ? "Verified" : "Not Verified"}
               </Badge>
             </div>
@@ -320,9 +282,7 @@ async function UserProfilePage() {
                 Account Created
               </span>
 
-              <span className="text-sm font-medium">
-                {formattedDate}
-              </span>
+              <span className="text-sm font-medium">{formattedDate}</span>
             </div>
           </CardContent>
         </Card>

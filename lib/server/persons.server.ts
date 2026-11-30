@@ -1,10 +1,9 @@
 "use server";
 
-import { ObjectId, type Document } from "mongodb";
-
-import { getSession } from "./user.server";
-import { db } from "../db";
+import { type Document, ObjectId } from "mongodb";
 import { redirect } from "next/navigation";
+import { db } from "../db";
+import { getSession } from "./user.server";
 
 type PersonStatus = "active" | "inactive" | "unknown";
 
@@ -49,8 +48,8 @@ function serializeTags(value: unknown): string[] {
 function serializePerson(person: Document) {
   const status: PersonStatus =
     person.status === "active" ||
-      person.status === "inactive" ||
-      person.status === "unknown"
+    person.status === "inactive" ||
+    person.status === "unknown"
       ? person.status
       : "unknown";
 
@@ -117,13 +116,13 @@ export async function addPersonWithCaseId({
       description: payload.description?.trim() || "",
       tags: Array.isArray(payload.tags)
         ? [
-          ...new Set(
-            payload.tags
-              .filter((tag): tag is string => typeof tag === "string")
-              .map((tag) => tag.trim())
-              .filter(Boolean),
-          ),
-        ]
+            ...new Set(
+              payload.tags
+                .filter((tag): tag is string => typeof tag === "string")
+                .map((tag) => tag.trim())
+                .filter(Boolean),
+            ),
+          ]
         : [],
       createdBy: session.user.id,
       createdAt: new Date(),
@@ -241,7 +240,6 @@ export async function getPersonWithId(personId: string) {
   }
 }
 
-
 export async function getUserPersons() {
   const session = await getSession();
 
@@ -272,7 +270,7 @@ export async function getUserPersons() {
       ...new Set(
         persons
           .map((person) => person.caseId?.toString())
-          .filter((id): id is string => Boolean(id))
+          .filter((id): id is string => Boolean(id)),
       ),
     ];
 
@@ -289,10 +287,7 @@ export async function getUserPersons() {
       .toArray();
 
     const caseMap = new Map(
-      cases.map((item) => [
-        item._id.toString(),
-        item.title as string,
-      ])
+      cases.map((item) => [item._id.toString(), item.title as string]),
     );
 
     // Convert MongoDB values into serializable values.
@@ -334,7 +329,6 @@ export async function getUserPersons() {
   }
 }
 
-
 export async function deletePersonById(personId: string) {
   try {
     const session = await getSession();
@@ -368,11 +362,9 @@ export async function deletePersonById(personId: string) {
       };
     }
 
-
-
     evidencesCollection.deleteMany({
-      personId: new ObjectId(person._id)
-    })
+      personId: new ObjectId(person._id),
+    });
 
     // Delete the person.
     const result = await personsCollection.deleteOne({
@@ -402,7 +394,6 @@ export async function deletePersonById(personId: string) {
     };
   }
 }
-
 
 export async function updatePersonById({
   personId,
@@ -435,11 +426,7 @@ export async function updatePersonById({
       };
     }
 
-    const allowedStatuses: PersonStatus[] = [
-      "active",
-      "inactive",
-      "unknown",
-    ];
+    const allowedStatuses: PersonStatus[] = ["active", "inactive", "unknown"];
 
     if (!allowedStatuses.includes(payload.status)) {
       return {
@@ -450,13 +437,13 @@ export async function updatePersonById({
 
     const tags = Array.isArray(payload.tags)
       ? [
-        ...new Set(
-          payload.tags
-            .filter((tag): tag is string => typeof tag === "string")
-            .map((tag) => tag.trim())
-            .filter(Boolean),
-        ),
-      ]
+          ...new Set(
+            payload.tags
+              .filter((tag): tag is string => typeof tag === "string")
+              .map((tag) => tag.trim())
+              .filter(Boolean),
+          ),
+        ]
       : [];
 
     const result = await db.collection("persons").updateOne(

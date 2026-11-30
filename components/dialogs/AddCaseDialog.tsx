@@ -1,4 +1,5 @@
-import React from "react";
+import AddCaseForm from "../forms/AddCaseForm";
+import { Button } from "../ui/button";
 import {
   Dialog,
   DialogContent,
@@ -7,12 +8,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
-import { Button } from "../ui/button";
-import AddCaseForm from "../forms/AddCaseForm";
 
-type Props = {};
-
-function AddCaseDialog({}: Props) {
+function AddCaseDialog() {
   return (
     <Dialog>
       <DialogTrigger>
@@ -22,8 +19,7 @@ function AddCaseDialog({}: Props) {
         <DialogHeader>
           <DialogTitle>Add New Case</DialogTitle>
           <DialogDescription>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugiat
-            ratione vitae magni.
+            Enter the investigation case details to track leads and evidence.
           </DialogDescription>
         </DialogHeader>
         <AddCaseForm />

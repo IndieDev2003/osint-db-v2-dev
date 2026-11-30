@@ -1,23 +1,20 @@
 "use client";
 
-import { useState } from "react";
-
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { FileUp, Loader2, X } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
-import { Loader2, FileUp, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Field, FieldLabel, FieldError } from "@/components/ui/field";
-
-import { DrawerClose } from "../ui/drawer";
-
 import {
   addEvidenceWithCaseId,
   createEvidenceUploadUrl,
 } from "@/lib/server/evidences.server";
+import { DrawerClose } from "../ui/drawer";
 
 /* =========================================
    TYPES
@@ -105,8 +102,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
           throw new Error("Maximum file size is 100 MB.");
         }
 
-        const contentType =
-          file.type || "application/octet-stream";
+        const contentType = file.type || "application/octet-stream";
 
         // Generate presigned upload URL.
         const upload = await createEvidenceUploadUrl({
@@ -117,9 +113,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
         });
 
         if (!upload.success) {
-          throw new Error(
-            upload.message || "Failed to generate upload URL."
-          );
+          throw new Error(upload.message || "Failed to generate upload URL.");
         }
 
         if (!upload.uploadUrl || !upload.key) {
@@ -144,7 +138,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
           });
 
           throw new Error(
-            "Could not connect to Cloudflare R2. Check the bucket CORS policy."
+            "Could not connect to Cloudflare R2. Check the bucket CORS policy.",
           );
         }
 
@@ -183,9 +177,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
       });
 
       if (!result.success) {
-        throw new Error(
-          result.message || "Failed to save evidence."
-        );
+        throw new Error(result.message || "Failed to save evidence.");
       }
 
       return result;
@@ -219,9 +211,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
       console.error("Add Evidence Mutation Error:", error);
 
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to add evidence."
+        error instanceof Error ? error.message : "Failed to add evidence.",
       );
     },
   });
@@ -255,7 +245,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
             value.tags
               .split(",")
               .map((tag) => tag.trim())
-              .filter(Boolean)
+              .filter(Boolean),
           ),
         ],
       };
@@ -268,7 +258,6 @@ function AddEvidenceForm({ caseId, personId }: Props) {
 
         form.reset();
         resetSelectedFile();
-
       } catch (error) {
         // Mutation onError already displays the error toast.
         console.error("Evidence Form Submission Error:", error);
@@ -317,15 +306,11 @@ function AddEvidenceForm({ caseId, personId }: Props) {
               value={field.state.value}
               disabled={isPending}
               onBlur={field.handleBlur}
-              onChange={(event) =>
-                field.handleChange(event.target.value)
-              }
+              onChange={(event) => field.handleChange(event.target.value)}
             />
 
             {field.state.meta.errors.length > 0 && (
-              <FieldError>
-                {field.state.meta.errors.join(", ")}
-              </FieldError>
+              <FieldError>{field.state.meta.errors.join(", ")}</FieldError>
             )}
           </Field>
         )}
@@ -346,7 +331,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
               disabled={isPending}
               onChange={(event) =>
                 field.handleChange(
-                  event.target.value as EvidencePayload["type"]
+                  event.target.value as EvidencePayload["type"],
                 )
               }
             >
@@ -374,9 +359,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
               value={field.state.value}
               disabled={isPending}
               onBlur={field.handleBlur}
-              onChange={(event) =>
-                field.handleChange(event.target.value)
-              }
+              onChange={(event) => field.handleChange(event.target.value)}
             />
           </Field>
         )}
@@ -395,9 +378,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
             try {
               const url = new URL(value.trim());
 
-              if (
-                !["http:", "https:"].includes(url.protocol)
-              ) {
+              if (!["http:", "https:"].includes(url.protocol)) {
                 return "Only HTTP and HTTPS URLs are allowed";
               }
 
@@ -417,9 +398,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
               value={field.state.value}
               disabled={isPending}
               onBlur={field.handleBlur}
-              onChange={(event) =>
-                field.handleChange(event.target.value)
-              }
+              onChange={(event) => field.handleChange(event.target.value)}
             />
 
             <p className="text-xs text-muted-foreground">
@@ -427,9 +406,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
             </p>
 
             {field.state.meta.errors.length > 0 && (
-              <FieldError>
-                {field.state.meta.errors.join(", ")}
-              </FieldError>
+              <FieldError>{field.state.meta.errors.join(", ")}</FieldError>
             )}
           </Field>
         )}
@@ -450,7 +427,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
               disabled={isPending}
               onChange={(event) =>
                 field.handleChange(
-                  event.target.value as EvidencePayload["status"]
+                  event.target.value as EvidencePayload["status"],
                 )
               }
             >
@@ -477,9 +454,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
               value={field.state.value}
               disabled={isPending}
               onBlur={field.handleBlur}
-              onChange={(event) =>
-                field.handleChange(event.target.value)
-              }
+              onChange={(event) => field.handleChange(event.target.value)}
             />
           </Field>
         )}
@@ -499,9 +474,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
               value={field.state.value}
               disabled={isPending}
               onBlur={field.handleBlur}
-              onChange={(event) =>
-                field.handleChange(event.target.value)
-              }
+              onChange={(event) => field.handleChange(event.target.value)}
             />
 
             <p className="text-xs text-muted-foreground">
@@ -516,17 +489,13 @@ function AddEvidenceForm({ caseId, personId }: Props) {
             ========================================= */}
 
       <Field>
-        <FieldLabel htmlFor="evidence-file">
-          Upload Evidence File
-        </FieldLabel>
+        <FieldLabel htmlFor="evidence-file">Upload Evidence File</FieldLabel>
 
         <div className="space-y-3 rounded-lg border border-dashed p-4">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <FileUp className="size-5" />
 
-            <span>
-              Select a document, image, video, or other file
-            </span>
+            <span>Select a document, image, video, or other file</span>
           </div>
 
           <Input
@@ -555,16 +524,11 @@ function AddEvidenceForm({ caseId, personId }: Props) {
                 </p>
 
                 <p className="text-xs text-muted-foreground">
-                  {(
-                    selectedFile.size /
-                    (1024 * 1024)
-                  ).toFixed(2)}{" "}
-                  MB
+                  {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB
                 </p>
 
                 <p className="truncate text-xs text-muted-foreground">
-                  {selectedFile.type ||
-                    "application/octet-stream"}
+                  {selectedFile.type || "application/octet-stream"}
                 </p>
               </div>
 
@@ -592,11 +556,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
             ========================================= */}
 
       <div className="space-y-2">
-        <Button
-          type="submit"
-          disabled={isPending}
-          className="w-full"
-        >
+        <Button type="submit" disabled={isPending} className="w-full">
           {isPending ? (
             <>
               <Loader2 className="size-4 animate-spin" />

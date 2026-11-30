@@ -1,139 +1,129 @@
+"use client";
 
-"use client"
-
-import { useState } from "react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Trash2Icon, Loader2 } from "lucide-react"
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Loader2, Trash2Icon } from "lucide-react";
+import { useState } from "react";
 
 import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogMedia,
-    AlertDialogTitle,
-    AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
-import { Button } from "@/components/ui/button"
-import { deleteEvidenceById } from "@/lib/server/evidences.server"
+import { Button } from "@/components/ui/button";
+import { deleteEvidenceById } from "@/lib/server/evidences.server";
 
 type Props = {
-    evidenceId: string
-}
+  evidenceId: string;
+};
 
 function DeleteEvidenceAlert({ evidenceId }: Props) {
-    const queryClient = useQueryClient()
-    const [open, setOpen] = useState(false)
-    const [error, setError] = useState("")
+  const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState("");
 
-    const { mutate, isPending } = useMutation({
-        mutationKey: ["delete-evidence", evidenceId],
+  const { mutate, isPending } = useMutation({
+    mutationKey: ["delete-evidence", evidenceId],
 
-        mutationFn: async () => {
-            const result = await deleteEvidenceById(evidenceId)
+    mutationFn: async () => {
+      const result = await deleteEvidenceById(evidenceId);
 
-            if (!result.success) {
-                throw new Error(result.message || "Failed to delete evidence")
-            }
+      if (!result.success) {
+        throw new Error(result.message || "Failed to delete evidence");
+      }
 
-            return result
-        },
+      return result;
+    },
 
-        onSuccess: async () => {
-            // Refresh evidence queries.
-            // Change this key if your EvidenceTable uses a different query key.
-            await queryClient.invalidateQueries({
-                queryKey: ["evidences"],
-            })
+    onSuccess: async () => {
+      // Refresh evidence queries.
+      // Change this key if your EvidenceTable uses a different query key.
+      await queryClient.invalidateQueries({
+        queryKey: ["evidences"],
+      });
 
-            setError("")
-            setOpen(false)
-        },
+      setError("");
+      setOpen(false);
+    },
 
-        onError: (error) => {
-            setError(error.message || "Something went wrong")
-        },
-    })
+    onError: (error) => {
+      setError(error.message || "Something went wrong");
+    },
+  });
 
-    const handleDelete = (event: React.MouseEvent<HTMLButtonElement>) => {
-        event.preventDefault()
+  const handleDelete = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
 
-        if (!evidenceId) {
-            setError("Invalid evidence ID")
-            return
-        }
-
-        setError("")
-        mutate()
+    if (!evidenceId) {
+      setError("Invalid evidence ID");
+      return;
     }
 
-    return (
-        <AlertDialog open={open} onOpenChange={setOpen}>
-            <AlertDialogTrigger
-                render={
-                    <Button variant="destructive" size="default">
-                        <Trash2Icon />
-                        Delete
-                    </Button>
-                }
-            />
+    setError("");
+    mutate();
+  };
 
-            <AlertDialogContent size="sm">
-                <AlertDialogMedia className="m-auto">
-                    <Trash2Icon className="size-6" />
-                </AlertDialogMedia>
+  return (
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger
+        render={
+          <Button variant="destructive" size="default">
+            <Trash2Icon />
+            Delete
+          </Button>
+        }
+      />
 
-                <AlertDialogHeader>
-                    <AlertDialogTitle>
-                        Delete Evidence
-                    </AlertDialogTitle>
+      <AlertDialogContent size="sm">
+        <AlertDialogMedia className="m-auto">
+          <Trash2Icon className="size-6" />
+        </AlertDialogMedia>
 
-                    <AlertDialogDescription>
-                        Are you sure you want to delete this evidence?
-                        This action cannot be undone.
-                    </AlertDialogDescription>
-                </AlertDialogHeader>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete Evidence</AlertDialogTitle>
 
-                {error && (
-                    <p className="text-sm text-destructive">
-                        {error}
-                    </p>
-                )}
+          <AlertDialogDescription>
+            Are you sure you want to delete this evidence? This action cannot be
+            undone.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
 
-                <AlertDialogFooter className="flex-1">
-                    <AlertDialogCancel
-                        disabled={isPending}
-                        className="flex-1"
-                    >
-                        Cancel
-                    </AlertDialogCancel>
+        {error && <p className="text-sm text-destructive">{error}</p>}
 
-                    <AlertDialogAction
-                        onClick={handleDelete}
-                        disabled={isPending}
-                        variant="destructive"
-                        className="flex-1"
-                    >
-                        {isPending ? (
-                            <>
-                                <Loader2 className="animate-spin" />
-                                Deleting...
-                            </>
-                        ) : (
-                            <>
-                                <Trash2Icon />
-                                Delete
-                            </>
-                        )}
-                    </AlertDialogAction>
-                </AlertDialogFooter>
-            </AlertDialogContent>
-        </AlertDialog>
-    )
+        <AlertDialogFooter className="flex-1">
+          <AlertDialogCancel disabled={isPending} className="flex-1">
+            Cancel
+          </AlertDialogCancel>
+
+          <AlertDialogAction
+            onClick={handleDelete}
+            disabled={isPending}
+            variant="destructive"
+            className="flex-1"
+          >
+            {isPending ? (
+              <>
+                <Loader2 className="animate-spin" />
+                Deleting...
+              </>
+            ) : (
+              <>
+                <Trash2Icon />
+                Delete
+              </>
+            )}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
 }
 
-export default DeleteEvidenceAlert
+export default DeleteEvidenceAlert;

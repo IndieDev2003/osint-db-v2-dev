@@ -1,7 +1,21 @@
-
-import AddBlogDialog from "@/components/dialogs/AddBlogDialog";
+import {
+  ArrowRight,
+  BookOpen,
+  BriefcaseBusiness,
+  File,
+  FileSearch,
+  FileX2,
+  Network,
+  Notebook,
+  NotebookIcon,
+  Plus,
+  ShieldCheck,
+  Users,
+  Workflow,
+} from "lucide-react";
+import Link from "next/link";
 import AddCaseDrawer from "@/components/drawers/AddCaseDrawer";
-
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -12,31 +26,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-
-import Link from "next/link";
-
-import {
-  ArrowRight,
-  BookOpen,
-  BriefcaseBusiness,
-  File,
-  FileSearch,
-  FileX2,
-  Fingerprint,
-  Network,
-  Notebook,
-  NotebookIcon,
-  Plus,
-  ShieldCheck,
-  Users,
-  Workflow,
-} from "lucide-react";
 
 function DashboardPage() {
   return (
     <Card className="space-y-8">
-
       {/* Dashboard Header */}
       <CardHeader className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
         <div className="space-y-2">
@@ -48,22 +41,26 @@ function DashboardPage() {
             </Badge>
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight">
-            OSINT Dashboard
-          </h1>
+          <h1 className="text-3xl font-bold tracking-tight">OSINT Dashboard</h1>
 
           <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Manage investigations, organize evidence, connect entities,
-            and document your research from one centralized workspace.
+            Manage investigations, organize evidence, connect entities, and
+            document your research from one centralized workspace.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Link href={'/dashboard/blogs'}>
-            <Button><NotebookIcon />Add Blogs</Button>
+          <Link href={"/dashboard/blogs"}>
+            <Button>
+              <NotebookIcon />
+              Add Blogs
+            </Button>
           </Link>
-          <Link href={'/dashboard/cases'}>
-            <Button><File />Add Case</Button>
+          <Link href={"/dashboard/cases"}>
+            <Button>
+              <File />
+              Add Case
+            </Button>
           </Link>
         </div>
       </CardHeader>
@@ -91,7 +88,7 @@ function DashboardPage() {
                 <AddCaseDrawer />
 
                 <Link href="/dashboard/blogs">
-                  <Button variant="outline" >
+                  <Button variant="outline">
                     Explore Research Blogs
                     <ArrowRight className="ml-2 size-4" />
                   </Button>
@@ -127,8 +124,11 @@ function DashboardPage() {
               </CardHeader>
 
               <CardContent>
-                <Link href={'/dashboard/cases'}>
-                  <Button><FileX2/>Create Case</Button>
+                <Link href={"/dashboard/cases"}>
+                  <Button>
+                    <FileX2 />
+                    Create Case
+                  </Button>
                 </Link>
               </CardContent>
             </Card>
@@ -148,8 +148,10 @@ function DashboardPage() {
               </CardHeader>
 
               <CardContent>
-                <Link href={'/dashboard/blogs'}>
-                  <Button><Notebook /> Blogs</Button>
+                <Link href={"/dashboard/blogs"}>
+                  <Button>
+                    <Notebook /> Blogs
+                  </Button>
                 </Link>
               </CardContent>
             </Card>
@@ -160,7 +162,9 @@ function DashboardPage() {
                   <FileSearch className="size-5" />
                 </div>
 
-                <CardTitle className="text-base">Manage Investigations</CardTitle>
+                <CardTitle className="text-base">
+                  Manage Investigations
+                </CardTitle>
 
                 <CardDescription>
                   Keep your investigation records and research organized.
@@ -169,7 +173,7 @@ function DashboardPage() {
 
               <CardContent>
                 <Link href="/dashboard/cases">
-                  <Button variant="outline" >
+                  <Button variant="outline">
                     Explore Workspace
                     <ArrowRight className="ml-2 size-4" />
                   </Button>
@@ -191,7 +195,6 @@ function DashboardPage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
             <Card>
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -202,8 +205,8 @@ function DashboardPage() {
                 <CardTitle className="text-base">Case Management</CardTitle>
 
                 <CardDescription>
-                  Create investigations, track their progress, and organize
-                  case information.
+                  Create investigations, track their progress, and organize case
+                  information.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -247,7 +250,9 @@ function DashboardPage() {
                   <Badge variant="outline">Analysis</Badge>
                 </div>
 
-                <CardTitle className="text-base">Relationship Analysis</CardTitle>
+                <CardTitle className="text-base">
+                  Relationship Analysis
+                </CardTitle>
 
                 <CardDescription>
                   Organize connections between entities and investigation
@@ -255,13 +260,11 @@ function DashboardPage() {
                 </CardDescription>
               </CardHeader>
             </Card>
-
           </div>
         </section>
 
         {/* Research & Documentation */}
         <section className="grid gap-4 lg:grid-cols-2">
-
           <Card>
             <CardHeader>
               <div className="flex items-center gap-3">
@@ -289,7 +292,7 @@ function DashboardPage() {
               </p>
 
               <Link href="/dashboard/blogs">
-                <Button variant="outline" >
+                <Button variant="outline">
                   View Blogs
                   <ArrowRight className="ml-2 size-4" />
                 </Button>
@@ -324,12 +327,14 @@ function DashboardPage() {
                   {
                     number: "02",
                     title: "Collect evidence",
-                    description: "Store and organize relevant research materials.",
+                    description:
+                      "Store and organize relevant research materials.",
                   },
                   {
                     number: "03",
                     title: "Connect entities",
-                    description: "Associate people and other investigation data.",
+                    description:
+                      "Associate people and other investigation data.",
                   },
                   {
                     number: "04",
@@ -353,11 +358,9 @@ function DashboardPage() {
               </div>
             </CardContent>
           </Card>
-
         </section>
 
         {/* Footer */}
-
       </CardContent>
       <CardFooter>
         <div className="border-t pt-5">
@@ -366,7 +369,6 @@ function DashboardPage() {
           </p>
         </div>
       </CardFooter>
-
     </Card>
   );
 }

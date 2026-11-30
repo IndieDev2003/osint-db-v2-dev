@@ -1,9 +1,13 @@
-
 "use client";
 
-import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-
+import { Eye } from "lucide-react";
+import Link from "next/link";
+import { getUserCases } from "@/lib/server/cases.server";
+import DeleteCaseAlert from "../alerts/DeleteCaseAlert";
+import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
+import { Card, CardContent } from "../ui/card";
 import {
   Table,
   TableBody,
@@ -12,14 +16,6 @@ import {
   TableHeader,
   TableRow,
 } from "../ui/table";
-
-import { Button } from "../ui/button";
-import { Eye } from "lucide-react";
-import { Badge } from "../ui/badge";
-import { Card, CardContent } from "../ui/card";
-
-import { getUserCases } from "@/lib/server/cases.server";
-import DeleteCaseAlert from "../alerts/DeleteCaseAlert";
 
 export interface CaseItem {
   _id: string;
@@ -81,9 +77,7 @@ function CaseTable({ cases: initialCases }: Props) {
     return (
       <Card>
         <CardContent className="flex min-h-40 items-center justify-center">
-          <p className="text-sm text-muted-foreground">
-            Loading cases...
-          </p>
+          <p className="text-sm text-muted-foreground">Loading cases...</p>
         </CardContent>
       </Card>
     );
@@ -100,11 +94,7 @@ function CaseTable({ cases: initialCases }: Props) {
               : "Something went wrong while fetching cases."}
           </p>
 
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => refetch()}
-          >
+          <Button variant="outline" size="sm" onClick={() => refetch()}>
             Try Again
           </Button>
         </CardContent>
@@ -121,9 +111,7 @@ function CaseTable({ cases: initialCases }: Props) {
           </p>
 
           {isFetching && (
-            <p className="text-xs text-muted-foreground">
-              Updating...
-            </p>
+            <p className="text-xs text-muted-foreground">Updating...</p>
           )}
         </div>
 
@@ -144,17 +132,11 @@ function CaseTable({ cases: initialCases }: Props) {
             {cases.length > 0 ? (
               cases.map((caseItem, index) => (
                 <TableRow key={caseItem._id}>
-                  <TableCell className="font-medium">
-                    {index + 1}
-                  </TableCell>
+                  <TableCell className="font-medium">{index + 1}</TableCell>
 
-                  <TableCell className="font-medium">
-                    {caseItem._id}
-                  </TableCell>
+                  <TableCell className="font-medium">{caseItem._id}</TableCell>
 
-                  <TableCell>
-                    {caseItem.tags?.[0] ?? "General"}
-                  </TableCell>
+                  <TableCell>{caseItem.tags?.[0] ?? "General"}</TableCell>
 
                   <TableCell>
                     <Badge className={priorityStyles[caseItem.priority]}>
@@ -174,11 +156,7 @@ function CaseTable({ cases: initialCases }: Props) {
 
                   <TableCell>
                     <div className="flex justify-end gap-0.5">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        
-                      >
+                      <Button variant="outline" size="sm">
                         <Link
                           href={`/dashboard/cases/${caseItem._id}`}
                           className="flex items-center gap-1"

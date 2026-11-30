@@ -1,6 +1,8 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
+import { toast } from "sonner";
+import { deleteCaseById } from "@/lib/server/cases.server";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,8 +15,6 @@ import {
   AlertDialogTrigger,
 } from "../ui/alert-dialog";
 import { Button } from "../ui/button";
-import { deleteCaseById } from "@/lib/server/cases.server";
-import { toast } from "sonner";
 
 type Props = {
   caseId: string;

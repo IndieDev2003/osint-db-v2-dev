@@ -1,18 +1,16 @@
 import { Card, CardContent } from "@/components/ui/card";
-import React from "react";
 
-type Props = {};
-
-function WpAdminPage({}: Props) {
+export default function SitoPage() {
   return (
-    <div>
+    <div className="p-8">
       <Card>
-        <CardContent>
-          <h2>You Dumb Person Pay If you want access</h2>
+        <CardContent className="pt-6">
+          <h2 className="text-xl font-bold">Access Restricted</h2>
+          <p className="text-muted-foreground mt-2">
+            You do not have permission to view this route.
+          </p>
         </CardContent>
       </Card>
     </div>
   );
 }
-
-export default WpAdminPage;

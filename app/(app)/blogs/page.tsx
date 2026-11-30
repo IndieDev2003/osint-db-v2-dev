@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-
-import { getPublishedBlogs } from "@/lib/server/blog.server";
-import { SITE_URL } from "@/lib/seo";
 import BlogCard from "@/components/blog/BlogCard";
+import { SITE_URL } from "@/lib/seo";
+import { getPublishedBlogs } from "@/lib/server/blog.server";
 
 export const metadata: Metadata = {
   title: "OSINT Research & Cybersecurity Blogs",

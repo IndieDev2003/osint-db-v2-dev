@@ -1,6 +1,6 @@
-import React from "react";
-import DashboardHeader from "./_components/Header";
+import type React from "react";
 import { getSession } from "@/lib/server/user.server";
+import DashboardHeader from "./_components/Header";
 
 type Props = {
   children: React.ReactNode;

@@ -1,11 +1,9 @@
-import { notFound, redirect } from "next/navigation";
 import { headers } from "next/headers";
-
-import { auth } from "@/lib/auth";
-
-import { getBlogById } from "@/lib/server/blog.server";
-import { CreateBlogInput } from "@/lib/schema/blog.schemas";
+import { notFound, redirect } from "next/navigation";
 import BlogForm from "@/components/forms/AddBlogForm";
+import { auth } from "@/lib/auth";
+import type { CreateBlogInput } from "@/lib/schema/blog.schemas";
+import { getBlogById } from "@/lib/server/blog.server";
 
 type Props = {
   params: Promise<{ id: string }>;

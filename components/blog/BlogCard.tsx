@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
 type Props = {
   title: string;
@@ -32,8 +32,6 @@ export default function BlogCard(blog: Props) {
         <div className="p-5 space-y-3">
           <div className="flex justify-between gap-3">
             <h2 className="text-xl font-semibold">{blog.title}</h2>
-
-           
           </div>
 
           <p className="text-sm text-muted-foreground line-clamp-3">

@@ -1,8 +1,10 @@
 "use client";
 
-import { Eye, RefreshCcw } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-
+import { Eye, RefreshCcw } from "lucide-react";
+import Link from "next/link";
+import { getPersonsByCaseId } from "@/lib/server/persons.server";
+import DeletePersonAlert from "../alerts/DeletePersonAlert";
 import { Button } from "../ui/button";
 import {
   Card,
@@ -11,7 +13,6 @@ import {
   CardHeader,
   CardTitle,
 } from "../ui/card";
-
 import {
   Table,
   TableBody,
@@ -20,10 +21,6 @@ import {
   TableHeader,
   TableRow,
 } from "../ui/table";
-
-import DeletePersonAlert from "../alerts/DeletePersonAlert";
-import { getPersonsByCaseId } from "@/lib/server/persons.server";
-import Link from "next/link";
 
 type Props = {
   caseId: string;
@@ -41,7 +38,6 @@ type Person = {
   updatedAt: string;
 };
 function PersonTable({ caseId }: Props) {
-  if (!caseId) return null;
   const { data, isLoading, error, refetch, isRefetching } = useQuery({
     queryKey: ["persons", caseId],
 
@@ -57,6 +53,8 @@ function PersonTable({ caseId }: Props) {
 
     enabled: !!caseId,
   });
+
+  if (!caseId) return null;
 
   const persons = data ?? [];
 
@@ -142,12 +140,13 @@ function PersonTable({ caseId }: Props) {
 
                   <TableCell>
                     <span
-                      className={`rounded-md px-2 py-1 text-xs font-medium ${person.status === "active"
+                      className={`rounded-md px-2 py-1 text-xs font-medium ${
+                        person.status === "active"
                           ? "bg-green-500/10 text-green-600"
                           : person.status === "inactive"
                             ? "bg-red-500/10 text-red-600"
                             : "bg-muted text-muted-foreground"
-                        }`}
+                      }`}
                     >
                       {person.status}
                     </span>

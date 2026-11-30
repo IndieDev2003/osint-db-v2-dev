@@ -1,8 +1,8 @@
 "use server";
 
 import { headers } from "next/headers";
-import { auth } from "../auth";
 import { redirect } from "next/navigation";
+import { auth } from "../auth";
 
 export async function getSession() {
   try {
@@ -10,7 +10,7 @@ export async function getSession() {
       headers: await headers(),
     });
     return session;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 }

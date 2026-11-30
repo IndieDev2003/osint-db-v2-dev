@@ -1,4 +1,6 @@
-import React from "react";
+import { FileBadge2 } from "lucide-react";
+import AddCaseForm from "../forms/AddCaseForm";
+import { Button } from "../ui/button";
 import {
   Drawer,
   DrawerContent,
@@ -7,25 +9,19 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../ui/drawer";
-import { Button } from "../ui/button";
-import AddCaseForm from "../forms/AddCaseForm";
-import { File, FileBadge2 } from "lucide-react";
 
-type Props = {};
-
-function AddCaseDrawer({}: Props) {
+function AddCaseDrawer() {
   return (
     <Drawer swipeDirection="right">
-      <DrawerTrigger render={<Button className={"w-fit"} />}>
-        <FileBadge2 />
+      <DrawerTrigger render={<Button className="w-fit" />}>
+        <FileBadge2 className="size-4 mr-2" />
         Add New Case
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Add New Case</DrawerTitle>
           <DrawerDescription>
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vero sequi
-            deleniti dolorum?
+            Enter the investigation case details to track leads and evidence.
           </DrawerDescription>
         </DrawerHeader>
         <div className="p-4">

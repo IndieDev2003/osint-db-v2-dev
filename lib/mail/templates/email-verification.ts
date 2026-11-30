@@ -1,5 +1,5 @@
-import { emailLayout } from "./components/layout";
 import { emailButton } from "./components/button";
+import { emailLayout } from "./components/layout";
 
 interface EmailVerificationProps {
   name?: string;

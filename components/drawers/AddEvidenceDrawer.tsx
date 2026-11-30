@@ -1,7 +1,6 @@
-
-import { FileArchive } from "lucide-react"
-
-import { Button } from "../ui/button"
+import { FileArchive } from "lucide-react";
+import AddEvidenceForm from "../forms/AddEvidenceForm";
+import { Button } from "../ui/button";
 import {
   Drawer,
   DrawerContent,
@@ -9,15 +8,13 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "../ui/drawer"
-
-import { ScrollArea } from "../ui/scroll-area"
-import AddEvidenceForm from "../forms/AddEvidenceForm"
+} from "../ui/drawer";
+import { ScrollArea } from "../ui/scroll-area";
 
 type Props = {
-  caseId: string
-  personId?: string
-}
+  caseId: string;
+  personId?: string;
+};
 
 function AddEvidenceDrawer({ caseId, personId }: Props) {
   return (
@@ -29,27 +26,22 @@ function AddEvidenceDrawer({ caseId, personId }: Props) {
 
       <DrawerContent className="flex h-dvh w-full flex-col sm:max-w-xl">
         <DrawerHeader className="shrink-0">
-          <DrawerTitle>
-            Add New Evidence
-          </DrawerTitle>
+          <DrawerTitle>Add New Evidence</DrawerTitle>
 
           <DrawerDescription>
-            Add investigation evidence, provide its source,
-            and optionally upload a file to secure Cloudflare R2 storage.
+            Add investigation evidence, provide its source, and optionally
+            upload a file to secure Cloudflare R2 storage.
           </DrawerDescription>
         </DrawerHeader>
 
         <ScrollArea className="min-h-0 flex-1">
           <div className="p-4 pb-8">
-            <AddEvidenceForm
-              caseId={caseId}
-              personId={personId}
-            />
+            <AddEvidenceForm caseId={caseId} personId={personId} />
           </div>
         </ScrollArea>
       </DrawerContent>
     </Drawer>
-  )
+  );
 }
 
-export default AddEvidenceDrawer
+export default AddEvidenceDrawer;

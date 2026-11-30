@@ -1,15 +1,14 @@
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { betterAuth } from "better-auth";
 
-import { client, db } from "./db";
-import { sendMail } from "./mail/sendMail";
-
+import { client, db } from "./config/db";
 import {
   resendResetPasswordEmail,
   resendVerifyEmail,
 } from "./config/env.config";
+import { sendMail } from "./mail/sendMail";
 
-import { passwordResetEmail, emailVerificationEmail } from "./mail/templates";
+import { emailVerificationEmail, passwordResetEmail } from "./mail/templates";
 
 export const auth = betterAuth({
   appName: "osint-db",

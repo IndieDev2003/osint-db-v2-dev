@@ -1,49 +1,46 @@
 "use client";
 
-import { useEffect } from "react";
+import TaskItem from "@tiptap/extension-task-item";
+import TaskList from "@tiptap/extension-task-list";
+import TextAlign from "@tiptap/extension-text-align";
+import type { JSONContent } from "@tiptap/react";
 import {
-  Editor,
+  type Editor,
   EditorContent,
-  EditorStateSnapshot,
+  type EditorStateSnapshot,
   useEditor,
   useEditorState,
 } from "@tiptap/react";
-import type { JSONContent } from "@tiptap/react";
-
 import StarterKit from "@tiptap/starter-kit";
-import TaskList from "@tiptap/extension-task-list";
-import TaskItem from "@tiptap/extension-task-item";
-import TextAlign from "@tiptap/extension-text-align";
-
 import {
+  AlignCenter,
+  AlignJustify,
+  AlignLeft,
+  AlignRight,
   Bold,
-  Italic,
-  Strikethrough,
   Code,
-  RemoveFormatting,
-  Pilcrow,
+  CodeSquare,
   Heading1,
   Heading2,
   Heading3,
   Heading4,
   Heading5,
   Heading6,
+  Italic,
   List,
-  ListOrdered,
   ListChecks,
-  Quote,
-  CodeSquare,
+  ListOrdered,
   Minus,
-  Undo2,
+  Pilcrow,
+  Quote,
   Redo2,
-  AlignLeft,
-  AlignCenter,
-  AlignRight,
-  AlignJustify,
+  RemoveFormatting,
+  Strikethrough,
+  Undo2,
 } from "lucide-react";
-
-import { Toggle } from "../ui/toggle";
+import { useEffect } from "react";
 import { Skeleton } from "../ui/skeleton";
+import { Toggle } from "../ui/toggle";
 
 type Props = {
   editable: boolean;

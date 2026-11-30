@@ -1,31 +1,40 @@
+import Link from "next/link";
 import LogoutButton from "@/components/common/LogoutButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import Link from "next/link";
-import React from "react";
 
-type Props = {};
-
-function DashboardHeader({}: Props) {
+function DashboardHeader() {
   return (
     <Card className="py-2">
       <CardContent className="flex-row justify-between items-center py-1">
-        <Link href={'/dashboard'}><h1>OSINT Dashboard</h1></Link>
-        <ul className="flex gap-2 items-center">
-          <li>
-            <Link href={"/dashboard/cases"}>
-              <Button variant={"ghost"}>Cases</Button>
-            </Link>
-          </li>
-          <li>
-            <Link href={"/dashboard/blogs"}>
-              <Button variant={"ghost"}>Blogs</Button>
-            </Link>
-          </li>
-          <li>
-            <LogoutButton />
-          </li>
-        </ul>
+        <Link
+          href="/dashboard"
+          className="font-semibold text-lg hover:opacity-80"
+        >
+          <span>OSINT Dashboard</span>
+        </Link>
+        <nav aria-label="Dashboard navigation">
+          <ul className="flex gap-2 items-center">
+            <li>
+              <Link href="/dashboard/cases">
+                <Button variant="ghost">Cases</Button>
+              </Link>
+            </li>
+            <li>
+              <Link href="/dashboard/blogs">
+                <Button variant="ghost">Blogs</Button>
+              </Link>
+            </li>
+            <li>
+              <Link href="/dashboard/profile">
+                <Button variant="ghost">Profile</Button>
+              </Link>
+            </li>
+            <li>
+              <LogoutButton />
+            </li>
+          </ul>
+        </nav>
       </CardContent>
     </Card>
   );

@@ -1,29 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useForm } from "@tanstack/react-form";
-import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
-
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+import BlogEditor from "@/components/blog/BlogEditor";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-
-import BlogEditor from "@/components/blog/BlogEditor";
+import { Textarea } from "@/components/ui/textarea";
 
 import { createBlogAction, updateBlogAction } from "@/lib/actions/blog.actions";
-import { CreateBlogInput } from "@/lib/schema/blog.schemas";
-import { getBlogById } from "@/lib/server/blog.server";
-import { getSession } from "@/lib/server/user.server";
+import type { CreateBlogInput } from "@/lib/schema/blog.schemas";
 
 type Props = {
   blogId?: string;
   initialValues?: CreateBlogInput;
 };
 
-const emptyDocument = {
+const _emptyDocument = {
   type: "doc" as const,
   content: [{ type: "paragraph" }],
 };

@@ -1,4 +1,4 @@
-import { BlogDocument } from "@/lib/types/blog.types";
+import type { BlogDocument } from "@/lib/types/blog.types";
 import BlogArticleActions from "./BlogArticleActions";
 
 type Props = {

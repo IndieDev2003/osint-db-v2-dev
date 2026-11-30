@@ -1,10 +1,9 @@
-
 "use client";
 
-import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Loader2, Trash } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
-import { Trash, Loader2 } from "lucide-react";
 
 import { deletePersonById } from "@/lib/server/persons.server";
 
@@ -64,13 +63,16 @@ function DeletePersonAlert({ personId }: Props) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Something went wrong while deleting person"
+          : "Something went wrong while deleting person",
       );
     },
   });
 
   return (
-    <AlertDialog open={open} onOpenChange={deleteMutation.isPending ? undefined : setOpen}>
+    <AlertDialog
+      open={open}
+      onOpenChange={deleteMutation.isPending ? undefined : setOpen}
+    >
       <AlertDialogTrigger
         render={
           <Button variant="destructive">
@@ -85,9 +87,9 @@ function DeletePersonAlert({ personId }: Props) {
           <AlertDialogTitle>Delete Person?</AlertDialogTitle>
 
           <AlertDialogDescription>
-            Are you sure you want to delete this person? This action cannot
-            be undone. Any evidence references associated with this person
-            will also be removed.
+            Are you sure you want to delete this person? This action cannot be
+            undone. Any evidence references associated with this person will
+            also be removed.
           </AlertDialogDescription>
         </AlertDialogHeader>
 

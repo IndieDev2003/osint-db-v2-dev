@@ -3,8 +3,8 @@ import "server-only";
 import { ObjectId } from "mongodb";
 
 import { db } from "@/lib/config/db";
-import { BlogDocument } from "../types/blog.types";
-import { CreateBlogInput } from "../schema/blog.schemas";
+import type { CreateBlogInput } from "../schema/blog.schemas";
+import type { BlogDocument } from "../types/blog.types";
 
 const blogs = db.collection<BlogDocument>("blogs");
 
@@ -98,7 +98,7 @@ export async function getBlogBySlug(slug: string, viewerId?: string) {
 
   return {
     ...rest,
-    id: _id!.toString(),
+    id: _id?.toString(),
   };
 }
 
@@ -116,7 +116,7 @@ export async function getBlogById(id: string, authorId: string) {
 
   return {
     ...rest,
-    id: _id!.toString(),
+    id: _id?.toString(),
   };
 }
 
@@ -214,7 +214,7 @@ export async function getPublishedBlogs() {
     .toArray();
 
   return results.map((blog) => ({
-    id: blog._id!.toString(),
+    id: blog._id?.toString(),
     title: blog.title,
     slug: blog.slug,
     description: blog.blogDescription,
@@ -233,7 +233,7 @@ export async function getAuthorBlogs(authorId: string) {
     .toArray();
 
   return results.map((blog) => ({
-    id: blog._id!.toString(),
+    id: blog._id?.toString(),
     title: blog.title,
     slug: blog.slug,
     status: blog.status,

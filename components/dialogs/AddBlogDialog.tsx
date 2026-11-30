@@ -1,4 +1,6 @@
-import React from "react";
+import { Notebook } from "lucide-react";
+import AddBlogForm from "../forms/AddBlogForm";
+import { Button } from "../ui/button";
 import {
   Dialog,
   DialogContent,
@@ -7,32 +9,24 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
-import { Button } from "../ui/button";
-import { Notebook } from "lucide-react";
-import AddBlogForm from "../forms/AddBlogForm";
 
-type Props = {};
-
-function AddBlogDialog({}: Props) {
+function AddBlogDialog() {
   return (
     <Dialog>
-      <DialogTrigger
-        render={<Button variant={"secondary"} className={"w-fit"} />}
-      >
-        <Notebook />
+      <DialogTrigger render={<Button variant="secondary" className="w-fit" />}>
+        <Notebook className="size-4 mr-2" />
         Add New Blog
       </DialogTrigger>
-      <DialogContent className={"min-w-3xl"}>
+      <DialogContent className="min-w-3xl">
         <DialogHeader>
-          <DialogTitle className={""}>
+          <DialogTitle>
             <div className="flex items-center text-lg gap-2">
-              <Notebook />
+              <Notebook className="size-5" />
               Add New Blog
             </div>
           </DialogTitle>
           <DialogDescription>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora
-            nemo repellendus velit.
+            Create and publish a new research article or case analysis.
           </DialogDescription>
         </DialogHeader>
         <AddBlogForm />

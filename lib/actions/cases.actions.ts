@@ -1,7 +1,7 @@
 "use server";
 
 import { auth } from "../auth";
-import { addCase, AddCaseProps } from "../server/cases.server";
+import { type AddCaseProps, addCase } from "../server/cases.server";
 
 export async function addCaseAction(props: AddCaseProps) {
   try {

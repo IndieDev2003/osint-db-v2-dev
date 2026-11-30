@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Oxanium } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-import { Toaster } from "@/components/ui/sonner";
 
 const oxanium = Oxanium({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scoll-behaviour="smooth"
       className={cn(
         "h-full",
-     
+
         geistSans.variable,
         geistMono.variable,
         "font-sans",
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex dark flex-col">
+      <body className="min-h-full flex  flex-col">
         {children}
         <Toaster richColors position="top-right" />
       </body>

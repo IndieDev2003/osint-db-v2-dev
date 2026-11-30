@@ -1,5 +1,5 @@
+import type { ReactNode } from "react";
 import BlogHeader from "@/components/common/BlogHeader";
-import React, { ReactNode } from "react";
 
 type Props = {
   children: ReactNode;

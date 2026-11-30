@@ -1,17 +1,17 @@
-
 import {
-  UserRound,
   BriefcaseBusiness,
-  ShieldCheck,
+  CircleDot,
   FileText,
-  Tags,
   Fingerprint,
   FolderKanban,
-  CircleDot,
+  ShieldCheck,
+  Tags,
+  UserRound,
 } from "lucide-react";
-
+import { notFound } from "next/navigation";
+import AddEvidenceDrawer from "@/components/drawers/AddEvidenceDrawer";
 import EvidenceTable from "@/components/tables/EvidenceTable";
-
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardAction,
@@ -21,16 +21,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-
 import { getPersonWithId } from "@/lib/server/persons.server";
-
 import PersonCaseInfo from "../_components/PersonCaseInfo";
-import AddEvidenceDrawer from "@/components/drawers/AddEvidenceDrawer";
-
-import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{
@@ -97,10 +90,7 @@ async function SinglePersonPage({ params }: Props) {
                     {person.name}
                   </CardTitle>
 
-                  <Badge
-                    variant="outline"
-                    className={statusStyles[status]}
-                  >
+                  <Badge variant="outline" className={statusStyles[status]}>
                     <CircleDot className="mr-1 size-3" />
                     {statusLabels[status]}
                   </Badge>
@@ -126,10 +116,7 @@ async function SinglePersonPage({ params }: Props) {
             </div>
 
             <CardAction className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-              <AddEvidenceDrawer
-                caseId={caseId}
-                personId={personId}
-              />
+              <AddEvidenceDrawer caseId={caseId} personId={personId} />
 
               <PersonCaseInfo caseId={caseId} />
             </CardAction>
@@ -147,12 +134,8 @@ async function SinglePersonPage({ params }: Props) {
               </div>
 
               <div className="min-w-0">
-                <p className="text-xs text-muted-foreground">
-                  Person ID
-                </p>
-                <p className="truncate text-sm font-medium">
-                  {personId}
-                </p>
+                <p className="text-xs text-muted-foreground">Person ID</p>
+                <p className="truncate text-sm font-medium">{personId}</p>
               </div>
             </div>
 
@@ -162,12 +145,8 @@ async function SinglePersonPage({ params }: Props) {
               </div>
 
               <div className="min-w-0">
-                <p className="text-xs text-muted-foreground">
-                  Associated Case
-                </p>
-                <p className="truncate text-sm font-medium">
-                  {caseId}
-                </p>
+                <p className="text-xs text-muted-foreground">Associated Case</p>
+                <p className="truncate text-sm font-medium">{caseId}</p>
               </div>
             </div>
           </div>
@@ -177,13 +156,9 @@ async function SinglePersonPage({ params }: Props) {
             <div className="flex items-center gap-2">
               <Tags className="size-4 text-muted-foreground" />
 
-              <h3 className="text-sm font-semibold">
-                Classification Tags
-              </h3>
+              <h3 className="text-sm font-semibold">Classification Tags</h3>
 
-              <Badge variant="secondary">
-                {person.tags?.length ?? 0}
-              </Badge>
+              <Badge variant="secondary">{person.tags?.length ?? 0}</Badge>
             </div>
 
             {person.tags && person.tags.length > 0 ? (
@@ -224,27 +199,21 @@ async function SinglePersonPage({ params }: Props) {
                   <FileText className="size-4 text-muted-foreground" />
                 </div>
 
-                <CardTitle className="text-lg">
-                  Associated Evidence
-                </CardTitle>
+                <CardTitle className="text-lg">Associated Evidence</CardTitle>
               </div>
 
               <CardDescription>
-                Documents, media, URLs, and other evidence linked to this person.
+                Documents, media, URLs, and other evidence linked to this
+                person.
               </CardDescription>
             </div>
 
-            <Badge variant="outline">
-              Investigation Evidence
-            </Badge>
+            <Badge variant="outline">Investigation Evidence</Badge>
           </div>
         </CardHeader>
 
         <CardContent>
-          <EvidenceTable
-            caseId={caseId}
-            personId={personId}
-          />
+          <EvidenceTable caseId={caseId} personId={personId} />
         </CardContent>
       </Card>
     </div>

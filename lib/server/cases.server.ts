@@ -1,12 +1,11 @@
-
 "use server";
 
 import "server-only";
 
+import { type Document, ObjectId } from "mongodb";
+import { redirect } from "next/navigation";
 import db from "../config/db";
 import { getSession } from "./user.server";
-import { redirect } from "next/navigation";
-import { ObjectId, type Document } from "mongodb";
 
 export interface AddCaseProps {
   title: string;
@@ -42,18 +41,9 @@ export interface SerializedCase {
   updatedAt: string;
 }
 
-const VALID_STATUSES = [
-  "open",
-  "in_progress",
-  "closed",
-] as const;
+const VALID_STATUSES = ["open", "in_progress", "closed"] as const;
 
-const VALID_PRIORITIES = [
-  "low",
-  "medium",
-  "high",
-  "critical",
-] as const;
+const VALID_PRIORITIES = ["low", "medium", "high", "critical"] as const;
 
 /**
  * Authentication helper.
@@ -77,20 +67,12 @@ function validateCaseInput(props: AddCaseProps) {
     throw new Error("Invalid case data.");
   }
 
-  const title =
-    typeof props.title === "string"
-      ? props.title.trim()
-      : "";
+  const title = typeof props.title === "string" ? props.title.trim() : "";
 
-  const purpose =
-    typeof props.purpose === "string"
-      ? props.purpose.trim()
-      : "";
+  const purpose = typeof props.purpose === "string" ? props.purpose.trim() : "";
 
   const description =
-    typeof props.description === "string"
-      ? props.description.trim()
-      : "";
+    typeof props.description === "string" ? props.description.trim() : "";
 
   if (!title) {
     throw new Error("Case title is required.");
@@ -129,7 +111,7 @@ function validateCaseInput(props: AddCaseProps) {
       props.tags
         .filter((tag): tag is string => typeof tag === "string")
         .map((tag) => tag.trim())
-        .filter(Boolean)
+        .filter(Boolean),
     ),
   ];
 
@@ -204,9 +186,7 @@ export async function addCase(props: AddCaseProps) {
     return {
       success: false,
       message:
-        error instanceof Error
-          ? error.message
-          : "Failed to create case.",
+        error instanceof Error ? error.message : "Failed to create case.",
     };
   }
 }
@@ -325,7 +305,6 @@ export async function deleteCaseById(id: string) {
   }
 }
 
-
 /**
  * GET SINGLE CASE BY ID
  */
@@ -333,10 +312,7 @@ export async function getCaseById(id: string) {
   const session = await requireSession();
 
   try {
-    if (
-      typeof id !== "string" ||
-      !ObjectId.isValid(id)
-    ) {
+    if (typeof id !== "string" || !ObjectId.isValid(id)) {
       return {
         success: false,
         message: "Invalid case ID.",

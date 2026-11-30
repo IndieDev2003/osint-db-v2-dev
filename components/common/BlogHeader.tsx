@@ -1,44 +1,42 @@
 import Link from "next/link";
-import { Button } from "../ui/button";
 import { getSession } from "@/lib/server/user.server";
+import { Button } from "../ui/button";
 import LogoutButton from "./LogoutButton";
 
-type Props = {};
-
-async function BlogHeader({}: Props) {
+async function BlogHeader() {
   const session = await getSession();
   return (
-    <header className="flex justify-between items-center border-b-2 py-2 px-4">
-      <Link href={"/"}>
+    <header className="flex justify-between items-center border-b py-3 px-4 md:px-8">
+      <Link href="/" className="font-bold text-lg tracking-tight">
         <h2>OSINT-ENGINE</h2>
       </Link>
-      <ul className="flex gap-2">
-        <Link href={"/blogs"}>
+      <nav aria-label="Main navigation">
+        <ul className="flex items-center gap-2">
           <li>
-            <Button className={""} variant={"link"}>
-              Blogs
-            </Button>
+            <Link href="/blogs">
+              <Button variant="ghost">Blogs</Button>
+            </Link>
           </li>
-        </Link>
-        {!session ? (
-          <>
-            <Link href={"/login"}>
+          {!session ? (
+            <li>
+              <Link href="/login">
+                <Button variant="outline">Login</Button>
+              </Link>
+            </li>
+          ) : (
+            <>
               <li>
-                <Button className={""} variant={"outline"}>
-                  Login
-                </Button>
+                <Link href="/dashboard">
+                  <Button>Dashboard</Button>
+                </Link>
               </li>
-            </Link>
-          </>
-        ) : (
-          <>
-            <Link href={"/dashboard"}>
-              <Button>Dashboard</Button>
-            </Link>
-            <LogoutButton />
-          </>
-        )}
-      </ul>
+              <li>
+                <LogoutButton />
+              </li>
+            </>
+          )}
+        </ul>
+      </nav>
     </header>
   );
 }

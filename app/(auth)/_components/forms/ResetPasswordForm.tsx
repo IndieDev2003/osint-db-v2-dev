@@ -1,14 +1,15 @@
 "use client";
 
+import { useForm } from "@tanstack/react-form";
+import { Eye, EyeClosed } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
-import { useForm } from "@tanstack/react-form";
-import { Eye, EyeClosed } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
 
 type Props = {
   token: string;
@@ -20,6 +21,7 @@ type ResetPasswordValues = {
 };
 
 function ResetPasswordForm({ token }: Props) {
+  const router = useRouter();
   const [loading, setLoading] = useState<boolean>(false);
   const [showPass, setShowPass] = useState<boolean>(false);
 
@@ -44,10 +46,13 @@ function ResetPasswordForm({ token }: Props) {
         token,
         fetchOptions: {
           onSuccess: () => {
-            toast.success("Password Reset Successfull");
+            toast.success("Password reset successful. Please sign in.");
+            router.push("/login");
           },
           onError() {
-            toast.error("Request new Password Reset Link");
+            toast.error(
+              "Invalid or expired link. Request a new password reset.",
+            );
             form.reset();
           },
         },
@@ -96,16 +101,24 @@ function ResetPasswordForm({ token }: Props) {
                 <Input
                   id={field.name}
                   name={field.name}
-                  placeholder="********"
+                  placeholder="At least 8 characters"
                   required
                   disabled={loading}
                   value={field.state.value}
                   type={showPass ? "text" : "password"}
                   autoComplete="new-password"
+                  enterKeyHint="next"
                   onChange={(e) => field.handleChange(e.target.value)}
                   onBlur={field.handleBlur}
                 />
-                <Button onClick={() => setShowPass(!showPass)}>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  aria-label={showPass ? "Hide password" : "Show password"}
+                  aria-pressed={showPass}
+                  disabled={loading}
+                  onClick={() => setShowPass(!showPass)}
+                >
                   {!showPass ? <EyeClosed /> : <Eye />}
                 </Button>
               </div>
@@ -133,16 +146,24 @@ function ResetPasswordForm({ token }: Props) {
                 <Input
                   id={field.name}
                   name={field.name}
-                  placeholder="********"
+                  placeholder="Repeat new password"
                   required
                   disabled={loading}
                   value={field.state.value}
                   type={showPass ? "text" : "password"}
                   autoComplete="new-password"
+                  enterKeyHint="done"
                   onChange={(e) => field.handleChange(e.target.value)}
                   onBlur={field.handleBlur}
                 />
-                <Button onClick={() => setShowPass(!showPass)}>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  aria-label={showPass ? "Hide password" : "Show password"}
+                  aria-pressed={showPass}
+                  disabled={loading}
+                  onClick={() => setShowPass(!showPass)}
+                >
                   {!showPass ? <EyeClosed /> : <Eye />}
                 </Button>
               </div>

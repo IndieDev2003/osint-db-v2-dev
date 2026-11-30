@@ -1,3 +1,6 @@
+import { UserPlus } from "lucide-react";
+import AddPersonForm from "../forms/AddPersonForm";
+import { Button } from "../ui/button";
 import {
   Drawer,
   DrawerContent,
@@ -6,9 +9,6 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../ui/drawer";
-import { Button } from "../ui/button";
-import { UserPlus } from "lucide-react";
-import AddPersonForm from "../forms/AddPersonForm";
 import { ScrollArea } from "../ui/scroll-area";
 
 type Props = {
@@ -31,15 +31,11 @@ function AddPersonDrawer({ caseId }: Props) {
           </DrawerDescription>
         </DrawerHeader>
 
-
         <ScrollArea className="min-h-0 flex-1">
           <div className="p-4 pb-8">
-            <AddPersonForm
-              caseId={caseId}
-            />
+            <AddPersonForm caseId={caseId} />
           </div>
         </ScrollArea>
-
       </DrawerContent>
     </Drawer>
   );

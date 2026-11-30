@@ -1,9 +1,17 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { getCaseById } from "@/lib/server/cases.server";
-
+import {
+  AlertCircle,
+  CalendarDays,
+  Clock,
+  FolderOpen,
+  Tag,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -12,19 +20,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-
-import {
-  FolderOpen,
-  CalendarDays,
-  Clock,
-  Tag,
-  AlertCircle,
-} from "lucide-react";
+import { getCaseById } from "@/lib/server/cases.server";
 
 type Props = {
   caseId?: string;
@@ -43,11 +40,11 @@ function PersonCaseInfo({ caseId }: Props) {
 
       const result = await getCaseById(caseId);
 
-      if (!result!.success) {
-        throw new Error(result!.message);
+      if (!result?.success) {
+        throw new Error(result?.message);
       }
 
-      return result!.data;
+      return result?.data;
     },
 
     enabled: !!caseId,

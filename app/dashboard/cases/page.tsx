@@ -1,7 +1,7 @@
-
+import { BriefcaseBusiness, User } from "lucide-react";
+import Link from "next/link";
 import AddCaseDrawer from "@/components/drawers/AddCaseDrawer";
 import CaseTable from "@/components/tables/CaseTable";
-
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -11,7 +11,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-
 import {
   Empty,
   EmptyContent,
@@ -20,15 +19,9 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-
 import { getUserCases } from "@/lib/server/cases.server";
 
-import { BriefcaseBusiness, Plus, User } from "lucide-react";
-import Link from "next/link";
-
-type Props = {};
-
-async function CasesPage({ }: Props) {
+async function CasesPage() {
   const formattedDate = new Date().toLocaleString("en-US", {
     dateStyle: "medium",
     timeStyle: "short",
@@ -53,9 +46,9 @@ async function CasesPage({ }: Props) {
           </CardTitle>
 
           <CardDescription className="max-w-2xl leading-6">
-            Create, organize, and manage your investigations. Keep track of
-            case information, associated evidence, and investigation progress
-            from one place.
+            Create, organize, and manage your investigations. Keep track of case
+            information, associated evidence, and investigation progress from
+            one place.
           </CardDescription>
         </div>
 

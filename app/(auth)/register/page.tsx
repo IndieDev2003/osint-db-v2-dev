@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -7,24 +8,20 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import Link from "next/link";
-
 import RegisterForm from "../_components/forms/RegisterForm";
 
-type Props = {};
-
-function RegisterPage({}: Props) {
+export default function RegisterPage() {
   return (
     <Card className="max-w-md w-full">
       <CardHeader>
-        <CardTitle>Register</CardTitle>
+        <CardTitle>Create an Account</CardTitle>
         <CardDescription>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur
-          voluptas impedit ex!
+          Create your OSINT account to collaborate, publish research, and track
+          intelligence cases.
         </CardDescription>
         <CardAction>
-          <Link href={"/login"}>
-            <Button variant={"secondary"}>Login</Button>
+          <Link href="/login">
+            <Button variant="secondary">Login</Button>
           </Link>
         </CardAction>
       </CardHeader>
@@ -34,5 +31,3 @@ function RegisterPage({}: Props) {
     </Card>
   );
 }
-
-export default RegisterPage;

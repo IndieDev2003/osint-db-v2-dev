@@ -1,4 +1,3 @@
-import { ReactNode } from "react";
 import { resend } from "../config/mail";
 
 interface Props {

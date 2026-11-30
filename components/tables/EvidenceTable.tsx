@@ -3,14 +3,22 @@
 import { useQuery } from "@tanstack/react-query";
 import {
   Eye,
-  RefreshCcw,
+  File,
   FileText,
   Image as ImageIcon,
   Link as LinkIcon,
+  RefreshCcw,
   Video,
-  File,
 } from "lucide-react";
+import Link from "next/link";
+import {
+  getEvidenceByPersonId,
+  getEvidencebyCaseId,
+} from "@/lib/server/evidences.server";
+import DeleteEvidenceAlert from "../alerts/DeleteEvidenceAlert";
 
+import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
 import {
   Card,
   CardContent,
@@ -18,9 +26,6 @@ import {
   CardHeader,
   CardTitle,
 } from "../ui/card";
-
-import { Button } from "../ui/button";
-
 import {
   Table,
   TableBody,
@@ -30,14 +35,6 @@ import {
   TableHeader,
   TableRow,
 } from "../ui/table";
-
-import { Badge } from "../ui/badge";
-import {
-  getEvidenceByPersonId,
-  getEvidencebyCaseId,
-} from "@/lib/server/evidences.server";
-import Link from "next/link";
-import DeleteEvidenceAlert from "../alerts/DeleteEvidenceAlert";
 
 type Props = {
   caseId: string;
@@ -64,13 +61,10 @@ function EvidenceTable({ caseId, personId }: Props) {
     queryKey: ["evidences", caseId, personId],
 
     queryFn: async () => {
-      let result;
-      if (!personId) {
-        result = await getEvidencebyCaseId({ caseId });
-      } else {
-        result = await getEvidenceByPersonId({ personId });
-      }
-      return result.evidences as Evidence[] | any;
+      const result = !personId
+        ? await getEvidencebyCaseId({ caseId })
+        : await getEvidenceByPersonId({ personId });
+      return (result.evidences ?? []) as Evidence[];
     },
 
     enabled: true,
@@ -209,14 +203,12 @@ function EvidenceTable({ caseId, personId }: Props) {
 
                   <TableCell className="text-right space-x-1">
                     <Link href={`/dashboard/evidence/${evidence._id}`}>
-
-                      <Button variant={'outline'}>
+                      <Button variant={"outline"}>
                         <Eye className="size-4" />
                         View
                       </Button>
                     </Link>
                     <DeleteEvidenceAlert evidenceId={evidence._id} />
-
                   </TableCell>
                 </TableRow>
               ))}

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-
-import { auth } from "@/lib/auth";
-import { getBlogBySlug } from "@/lib/server/blog.server";
-
-import { SITE_NAME, getCanonicalUrl } from "@/lib/seo";
 import BlogArticle from "@/components/blog/BlogArticle";
+import { auth } from "@/lib/auth";
+
+import { getCanonicalUrl, SITE_NAME } from "@/lib/seo";
+import { getBlogBySlug } from "@/lib/server/blog.server";
 
 type Props = {
   params: Promise<{ slug: string }>;

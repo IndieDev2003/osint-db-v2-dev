@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -7,24 +8,20 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import Link from "next/link";
-import React from "react";
 import ReqPasswordReset from "../_components/forms/ReqPasswordReset";
 
-type Props = {};
-
-function ResetPasswordPageWithoutToken({}: Props) {
+export default function ResetPasswordPageWithoutToken() {
   return (
     <Card className="max-w-md w-full">
       <CardHeader>
         <CardTitle>Reset Your Password</CardTitle>
         <CardDescription>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Id voluptas
-          amet adipisci.
+          Enter your registered email address and we&apos;ll send you a link to
+          reset your password.
         </CardDescription>
         <CardAction>
-          <Link href={"/login"}>
-            <Button variant={"outline"}>Login</Button>
+          <Link href="/login">
+            <Button variant="outline">Login</Button>
           </Link>
         </CardAction>
       </CardHeader>
@@ -34,5 +31,3 @@ function ResetPasswordPageWithoutToken({}: Props) {
     </Card>
   );
 }
-
-export default ResetPasswordPageWithoutToken;

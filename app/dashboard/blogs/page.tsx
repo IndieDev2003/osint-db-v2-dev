@@ -1,11 +1,10 @@
+import { headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { headers } from "next/headers";
-
+import { DeleteBlogButton } from "@/components/blog/DeleteBlogButton";
+import { Button } from "@/components/ui/button";
 import { auth } from "@/lib/auth";
 import { getAuthorBlogs } from "@/lib/server/blog.server";
-import { Button } from "@/components/ui/button";
-import { DeleteBlogButton } from "@/components/blog/DeleteBlogButton";
 
 export const dynamic = "force-dynamic";
 

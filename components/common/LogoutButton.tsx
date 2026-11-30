@@ -1,20 +1,21 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { Button } from "../ui/button";
-import { redirect } from "next/navigation";
 
-type Props = {};
+function LogoutButton() {
+  const router = useRouter();
 
-function LogoutButton({}: Props) {
   return (
     <Button
-      variant={"destructive"}
+      variant="destructive"
       onClick={() =>
         authClient.signOut({
           fetchOptions: {
             onSuccess() {
-              redirect("/login");
+              router.push("/login");
+              router.refresh();
             },
           },
         })

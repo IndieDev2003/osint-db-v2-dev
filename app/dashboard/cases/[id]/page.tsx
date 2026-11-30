@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import AddEvidenceDrawer from "@/components/drawers/AddEvidenceDrawer";
 import AddPersonDrawer from "@/components/drawers/AddPersonDrawer";
 import EvidenceTable from "@/components/tables/EvidenceTable";
@@ -11,7 +12,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getCaseById } from "@/lib/server/cases.server";
-import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{
@@ -24,12 +24,7 @@ async function CaseByIdPage({ params }: Props) {
   if (!id) return notFound();
 
   const caseById = await getCaseById(id);
-  if (!caseById)
-    return (
-      <>
-        <p>Case Not Found</p>
-      </>
-    );
+  if (!caseById) return <p>Case Not Found</p>;
   if (!caseById?.success) {
     return (
       <>
@@ -50,7 +45,7 @@ async function CaseByIdPage({ params }: Props) {
         <CardDescription>{caseData?.description}</CardDescription>
         <CardAction>
           <AddPersonDrawer caseId={id.toString()} />
-          <AddEvidenceDrawer caseId={ id} />
+          <AddEvidenceDrawer caseId={id} />
         </CardAction>
       </CardHeader>
       <CardContent>

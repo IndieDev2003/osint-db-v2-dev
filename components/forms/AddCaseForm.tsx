@@ -1,17 +1,11 @@
-
 "use client";
 
 import { useForm } from "@tanstack/react-form";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-
-import { addCaseAction } from "@/lib/actions/cases.actions";
-
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -19,6 +13,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { addCaseAction } from "@/lib/actions/cases.actions";
 
 type CasePriority = "low" | "medium" | "high" | "critical";
 type CaseStatus = "open" | "in_progress" | "closed";
@@ -58,7 +54,7 @@ function AddCaseForm() {
               value.tags
                 .split(",")
                 .map((tag) => tag.trim())
-                .filter(Boolean)
+                .filter(Boolean),
             ),
           ],
         });
@@ -117,12 +113,9 @@ function AddCaseForm() {
               onChange={(e) => field.handleChange(e.target.value)}
             />
 
-            {field.state.meta.isTouched &&
-              !field.state.meta.isValid && (
-                <FieldError>
-                  {field.state.meta.errors.join(", ")}
-                </FieldError>
-              )}
+            {field.state.meta.isTouched && !field.state.meta.isValid && (
+              <FieldError>{field.state.meta.errors.join(", ")}</FieldError>
+            )}
           </Field>
         )}
       </form.Field>
@@ -183,10 +176,7 @@ function AddCaseForm() {
 
               <SelectContent>
                 {priorities.map((priority) => (
-                  <SelectItem
-                    key={priority.value}
-                    value={priority.value}
-                  >
+                  <SelectItem key={priority.value} value={priority.value}>
                     {priority.label}
                   </SelectItem>
                 ))}
@@ -204,9 +194,7 @@ function AddCaseForm() {
 
             <Select
               value={field.state.value}
-              onValueChange={(value) =>
-                field.handleChange(value as CaseStatus)
-              }
+              onValueChange={(value) => field.handleChange(value as CaseStatus)}
             >
               <SelectTrigger>
                 <SelectValue placeholder="Select status" />
@@ -214,10 +202,7 @@ function AddCaseForm() {
 
               <SelectContent>
                 {statuses.map((status) => (
-                  <SelectItem
-                    key={status.value}
-                    value={status.value}
-                  >
+                  <SelectItem key={status.value} value={status.value}>
                     {status.label}
                   </SelectItem>
                 ))}
@@ -251,10 +236,7 @@ function AddCaseForm() {
 
       {/* Submit */}
       <form.Subscribe
-        selector={(state) => [
-          state.isSubmitting,
-          state.canSubmit,
-        ]}
+        selector={(state) => [state.isSubmitting, state.canSubmit]}
       >
         {([isSubmitting, canSubmit]) => (
           <Button
