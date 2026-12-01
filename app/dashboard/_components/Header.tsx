@@ -21,6 +21,11 @@ function DashboardHeader() {
               </Link>
             </li>
             <li>
+              <Link href="/dashboard/graph">
+                <Button variant="ghost">Entity Graph</Button>
+              </Link>
+            </li>
+            <li>
               <Link href="/dashboard/blogs">
                 <Button variant="ghost">Blogs</Button>
               </Link>
