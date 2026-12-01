@@ -1,12 +1,13 @@
 "use client";
 
 import { memo } from "react";
+import type { ComponentType } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { Building2, BriefcaseBusiness, FileText, Globe2, Laptop, Mail, MapPin, Network, Phone, UserRound, AtSign, Link2, CircleHelp } from "lucide-react";
 import { entityColor } from "@/lib/graph/graph.transform";
 import type { EntityFlowNode } from "@/lib/graph/graph.types";
 
-const icons: Record<string, React.ComponentType<{ className?: string }>> = {
+const icons: Record<string, ComponentType<{ className?: string }>> = {
   person: UserRound, organization: Building2, company: BriefcaseBusiness,
   email: Mail, phone: Phone, domain: Globe2, ip_address: Network,
   url: Link2, username: AtSign, social_account: AtSign, location: MapPin,
