@@ -4,7 +4,7 @@ import "@xyflow/react/dist/style.css";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  addEdge, Background, BackgroundVariant, Controls, MiniMap,
+  Background, BackgroundVariant, Controls, MiniMap,
   ReactFlow, useEdgesState, useNodesState, useReactFlow,
   type Connection, type Edge, type Node,
 } from "@xyflow/react";
@@ -22,7 +22,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ENTITY_TYPES, RELATIONSHIP_TYPES, type EntityType, type GraphEntity, type GraphRelationship, type RelationshipType } from "@/lib/graph/graph.types";
 import { entityColor, toFlowGraph } from "@/lib/graph/graph.transform";
 import {
-  addEntityToCase, createEntity, createRelationship, deleteEntity,
+  createEntity, createRelationship, deleteEntity,
   deleteRelationship, getGraphData, getGraphLayout, importGraphData,
   removeEntityFromCase, saveGraphLayout, updateEntity,
 } from "@/lib/server/graph.server";
@@ -47,6 +47,7 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
   const [showEntityForm, setShowEntityForm] = useState(false);
+  const [editingEntity, setEditingEntity] = useState(false);
   const [showRelationshipForm, setShowRelationshipForm] = useState(false);
   const [showImport, setShowImport] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -106,14 +107,16 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
   const addNewEntity = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setBusy(true);
-    const result = await createEntity({
-      ...entityForm,
-      tags: entityForm.tags.split(",").map((tag) => tag.trim()).filter(Boolean),
-    }, caseId);
+    const payload = { ...entityForm, tags: entityForm.tags.split(",").map((tag) => tag.trim()).filter(Boolean) };
+    const result = editingEntity && selectedNode
+      ? await updateEntity(selectedNode._id, payload)
+      : await createEntity(payload, caseId);
     setBusy(false);
     if (!result.success) { toast.error(result.message); return; }
     toast.success(result.message);
     setShowEntityForm(false);
+    setEditingEntity(false);
+    setSelectedNode(null);
     setEntityForm({ name: "", type: "person", description: "", tags: "" });
     await refresh();
   };
@@ -254,7 +257,7 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
           <Button size="sm" variant="outline" onClick={exportGraph}><Download /> Export</Button>
           <Button size="sm" variant="outline" onClick={runLayout} disabled={busy}><AlignHorizontalDistributeCenter /> Auto layout</Button>
           <Button size="sm" variant="outline" onClick={saveLayout} disabled={busy}><Save /> Save layout</Button>
-          <Button size="sm" onClick={() => setShowEntityForm(true)}><Plus /> Add entity</Button>
+          <Button size="sm" onClick={() => { setEditingEntity(false); setShowEntityForm(true); }}><Plus /> Add entity</Button>
         </div>
       </div>
 
@@ -297,7 +300,7 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
               <p className="text-xs leading-5 text-muted-foreground">{selectedNode.description || "No description provided."}</p>
               <div className="space-y-2 text-xs"><p className="font-semibold">Attributes</p>{Object.entries(selectedNode.attributes).map(([key, value]) => <div key={key} className="flex justify-between gap-2 border-b py-1"><span className="text-muted-foreground">{key}</span><span className="max-w-36 break-all text-right">{String(value)}</span></div>)}</div>
               <div><p className="mb-2 text-xs font-semibold">Tags</p><div className="flex flex-wrap gap-1">{selectedNode.tags.map((tag) => <Badge key={tag} variant="secondary">{tag}</Badge>)}</div></div>
-              <div className="grid gap-2"><Button size="sm" variant="outline" onClick={expandEntity}><Expand /> Show direct connections</Button><Button size="sm" variant="destructive" onClick={removeSelectedEntity}><Trash2 /> {caseId ? "Remove from case" : "Delete entity"}</Button></div>
+              <div className="grid gap-2"><Button size="sm" variant="outline" onClick={() => { setEditingEntity(true); setEntityForm({ name: selectedNode.name, type: selectedNode.type, description: selectedNode.description, tags: selectedNode.tags.join(", ") }); setShowEntityForm(true); }}><GitBranch /> Edit entity</Button><Button size="sm" variant="outline" onClick={expandEntity}><Expand /> Show direct connections</Button><Button size="sm" variant="destructive" onClick={removeSelectedEntity}><Trash2 /> {caseId ? "Remove from case" : "Delete entity"}</Button></div>
               <div><p className="mb-2 text-xs font-semibold">Connected relationships</p>{relationships.filter((r) => r.sourceEntityId === selectedNode._id || r.targetEntityId === selectedNode._id).map((r) => <button key={r._id} onClick={() => setSelectedRelationship(r)} className="mb-1 w-full rounded-lg border p-2 text-left text-xs hover:bg-muted">{r.label || r.type}<p className="mt-1 text-muted-foreground">{r.confidence == null ? "Confidence not assessed" : `${r.confidence}% confidence`}</p></button>)}</div>
             </div>
           ) : selectedRelationship ? (
@@ -308,13 +311,13 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
 
       {(showEntityForm || showRelationshipForm || showImport) && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) closeModal(); }}>
         <div className="w-full max-w-lg space-y-4 rounded-xl border bg-background p-5 shadow-2xl">
-          <div className="flex items-center justify-between"><h2 className="font-semibold">{showEntityForm ? "Create entity" : showRelationshipForm ? "Create relationship" : "Import graph data"}</h2><Button size="icon-sm" variant="ghost" onClick={closeModal}><X /></Button></div>
+          <div className="flex items-center justify-between"><h2 className="font-semibold">{showEntityForm ? (editingEntity ? "Edit entity" : "Create entity") : showRelationshipForm ? "Create relationship" : "Import graph data"}</h2><Button size="icon-sm" variant="ghost" onClick={closeModal}><X /></Button></div>
           {showEntityForm && <form className="space-y-3" onSubmit={addNewEntity}>
             <Field label="Entity name"><Input required maxLength={200} value={entityForm.name} onChange={(e) => setEntityForm({ ...entityForm, name: e.target.value })} placeholder="e.g. example.com" /></Field>
             <Field label="Entity type"><select className="h-9 rounded-md border bg-background px-2 text-sm" value={entityForm.type} onChange={(e) => setEntityForm({ ...entityForm, type: e.target.value as EntityType })}>{ENTITY_TYPES.map((type) => <option key={type} value={type}>{type.replace("_", " ")}</option>)}</select></Field>
             <Field label="Description"><Textarea value={entityForm.description} onChange={(e) => setEntityForm({ ...entityForm, description: e.target.value })} maxLength={5000} /></Field>
             <Field label="Tags (comma separated)"><Input value={entityForm.tags} onChange={(e) => setEntityForm({ ...entityForm, tags: e.target.value })} placeholder="domain, target, verified" /></Field>
-            <Button className="w-full" disabled={busy}>{busy ? <LoaderCircle className="animate-spin" /> : <Plus />} Create entity</Button>
+            <Button className="w-full" disabled={busy}>{busy ? <LoaderCircle className="animate-spin" /> : <Plus />} {editingEntity ? "Save changes" : "Create entity"}</Button>
           </form>}
           {showRelationshipForm && <form className="space-y-3" onSubmit={createEdge}>
             <Field label="Relationship type"><select className="h-9 w-full rounded-md border bg-background px-2 text-sm" value={relationshipForm.type} onChange={(e) => setRelationshipForm({ ...relationshipForm, type: e.target.value as RelationshipType })}>{RELATIONSHIP_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}</select></Field>
