@@ -1,8 +1,7 @@
 "use client";
 
-import "@xyflow/react/dist/style.css";
-
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { FormEvent, MouseEvent, ReactNode } from "react";
 import {
   Background, BackgroundVariant, Controls, MiniMap,
   ReactFlow, useEdgesState, useNodesState, useReactFlow,
@@ -32,7 +31,7 @@ type Props = { caseId?: string; initialEntities: GraphEntity[]; initialRelations
 const nodeTypes = { entity: EntityNode };
 const elk = new ELK();
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, children }: { label: string; children: ReactNode }) {
   return <label className="grid gap-1.5 text-xs font-medium text-muted-foreground">{label}{children}</label>;
 }
 
@@ -104,7 +103,7 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
     setShowRelationshipForm(true);
   }, []);
 
-  const addNewEntity = async (event: React.FormEvent<HTMLFormElement>) => {
+  const addNewEntity = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setBusy(true);
     const payload = { ...entityForm, tags: entityForm.tags.split(",").map((tag) => tag.trim()).filter(Boolean) };
@@ -234,7 +233,7 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
     }
   };
 
-  const onNodeClick = (_: React.MouseEvent, node: Node) => {
+  const onNodeClick = (_: MouseEvent, node: Node) => {
     setSelectedNode((node.data as { entity: GraphEntity }).entity);
     setSelectedRelationship(null);
   };
