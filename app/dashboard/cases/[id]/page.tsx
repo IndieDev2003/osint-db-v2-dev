@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import AddEvidenceDrawer from "@/components/drawers/AddEvidenceDrawer";
 import AddPersonDrawer from "@/components/drawers/AddPersonDrawer";
 import EvidenceTable from "@/components/tables/EvidenceTable";
@@ -46,6 +48,7 @@ async function CaseByIdPage({ params }: Props) {
         <CardAction>
           <AddPersonDrawer caseId={id.toString()} />
           <AddEvidenceDrawer caseId={id} />
+          <Link href={`/dashboard/cases/${id}/graph`}><Button variant="outline">Entity Graph</Button></Link>
         </CardAction>
       </CardHeader>
       <CardContent>
