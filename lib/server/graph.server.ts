@@ -37,9 +37,27 @@ const relationships = () => db.collection("relationships");
 const caseEntities = () => db.collection("caseEntities");
 const layouts = () => db.collection("graphLayouts");
 
+let graphIndexes: Promise<void> | undefined;
+
+async function ensureGraphIndexes() {
+  if (!graphIndexes) {
+    graphIndexes = Promise.all([
+      entities().createIndex({ createdBy: 1, type: 1, updatedAt: -1 }),
+      relationships().createIndex({ createdBy: 1, sourceEntityId: 1 }),
+      relationships().createIndex({ createdBy: 1, targetEntityId: 1 }),
+      relationships().createIndex({ createdBy: 1, caseId: 1 }),
+      caseEntities().createIndex({ caseId: 1, entityId: 1 }, { unique: true }),
+      caseEntities().createIndex({ entityId: 1, caseId: 1 }),
+      layouts().createIndex({ userId: 1, caseId: 1, name: 1 }, { unique: true }),
+    ]).then(() => undefined);
+  }
+  await graphIndexes;
+}
+
 async function currentUser() {
   const session = await getSession();
   if (!session?.user?.id) throw new Error("You must be signed in.");
+  await ensureGraphIndexes();
   return session.user.id;
 }
 
