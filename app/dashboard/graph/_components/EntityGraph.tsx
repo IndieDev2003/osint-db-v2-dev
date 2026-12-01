@@ -53,7 +53,7 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
   const [busy, setBusy] = useState(false);
   const [pendingConnection, setPendingConnection] = useState<Connection | null>(null);
   const [entityForm, setEntityForm] = useState({ name: "", type: "person" as EntityType, description: "", tags: "" });
-  const [relationshipForm, setRelationshipForm] = useState({ type: "ASSOCIATED_WITH" as RelationshipType, label: "", description: "", confidence: "70" });
+  const [relationshipForm, setRelationshipForm] = useState({ type: "ASSOCIATED_WITH" as RelationshipType, label: "", description: "", confidence: "70", evidenceIds: "" });
   const [importText, setImportText] = useState("");
   const [layoutName] = useState("Default");
   const { fitView, getViewport, setViewport } = useReactFlow();
@@ -100,7 +100,7 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
 
   const onConnect = useCallback((connection: Connection) => {
     setPendingConnection(connection);
-    setRelationshipForm({ type: "ASSOCIATED_WITH", label: "", description: "", confidence: "70" });
+    setRelationshipForm({ type: "ASSOCIATED_WITH", label: "", description: "", confidence: "70", evidenceIds: "" });
     setShowRelationshipForm(true);
   }, []);
 
@@ -132,6 +132,7 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
       label: relationshipForm.label || relationshipForm.type,
       description: relationshipForm.description,
       confidence: relationshipForm.confidence ? Number(relationshipForm.confidence) : null,
+      evidenceIds: relationshipForm.evidenceIds.split(",").map((id) => id.trim()).filter(Boolean),
       caseId: caseId ?? null,
     });
     setBusy(false);
@@ -324,7 +325,8 @@ export default function EntityGraph({ caseId, initialEntities, initialRelationsh
             <Field label="Display label"><Input value={relationshipForm.label} onChange={(e) => setRelationshipForm({ ...relationshipForm, label: e.target.value })} placeholder={relationshipForm.type} /></Field>
             <Field label="Description / basis for link"><Textarea value={relationshipForm.description} onChange={(e) => setRelationshipForm({ ...relationshipForm, description: e.target.value })} /></Field>
             <Field label="Confidence (0–100)"><Input type="number" min="0" max="100" value={relationshipForm.confidence} onChange={(e) => setRelationshipForm({ ...relationshipForm, confidence: e.target.value })} /></Field>
-            <p className="text-xs text-muted-foreground">A confidence score is an analyst assessment, not proof. Link supporting evidence in the relationship record when available.</p>
+            <Field label="Evidence IDs (comma separated, optional)"><Input value={relationshipForm.evidenceIds} onChange={(e) => setRelationshipForm({ ...relationshipForm, evidenceIds: e.target.value })} placeholder="Paste evidence record IDs" /></Field>
+            <p className="text-xs text-muted-foreground">A confidence score is an analyst assessment, not proof. Evidence IDs are validated against evidence records you own.</p>
             <Button className="w-full" disabled={busy}>{busy ? <LoaderCircle className="animate-spin" /> : <Link2 />} Create relationship</Button>
           </form>}
           {showImport && <form className="space-y-3" onSubmit={importGraph}>
