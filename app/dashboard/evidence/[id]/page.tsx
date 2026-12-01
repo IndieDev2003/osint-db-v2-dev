@@ -176,7 +176,7 @@ async function SingleEvidencePagebyID({ params }: Props) {
                     <iframe
                       src={attachmentUrl}
                       title={evidence.attachment.fileName}
-                      className="h-[700px] w-full"
+                      className="h-175 w-full"
                     />
                   </div>
                 )}

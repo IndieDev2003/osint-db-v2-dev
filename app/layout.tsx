@@ -47,7 +47,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-scoll-behaviour="smooth"
       className={cn(
         "h-full",
 
@@ -57,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         oxanium.variable,
       )}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex  flex-col">
         {children}

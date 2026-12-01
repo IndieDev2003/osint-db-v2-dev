@@ -1,20 +1,19 @@
 import type { ReactNode } from "react";
-import BlogHeader from "@/components/common/BlogHeader";
-import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
+import Header from "@/components/common/Header";
 
 type Props = {
   children: ReactNode;
 };
 
-function BlogLayout({ children }: Props) {
+function AppLayout({ children }: Props) {
   return (
-    <main className="">
-      <Header/>
+    <main>
+      <Header />
       {children}
-      <Footer/>
+      <Footer />
     </main>
   );
 }
 
-export default BlogLayout;
+export default AppLayout;

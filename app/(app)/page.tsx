@@ -1,30 +1,27 @@
-
-import type { Metadata } from "next";
-import Link from "next/link";
 import {
+  Activity,
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
-  Activity,
+  BrainCircuit,
+  Check,
+  Clock3,
+  Database,
+  ExternalLink,
+  FileSearch,
+  Fingerprint,
+  FolderKanban,
+  Globe2,
+  Layers3,
+  Minus,
+  Network,
+  Plus,
   Search,
   ShieldCheck,
-  FolderKanban,
-  FileSearch,
-  Network,
-  Database,
-  Clock3,
-  BrainCircuit,
-  Globe2,
-  Fingerprint,
-  Layers3,
-  Check,
-  Plus,
-  Minus,
   Terminal,
-  ExternalLink,
 } from "lucide-react";
-
-
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "OSINT Engine | Open Source Intelligence Platform",
@@ -168,9 +165,9 @@ function Hero() {
             </h1>
 
             <p className="mt-8 max-w-135 text-base leading-8 text-[#74776e] md:text-lg">
-              Turn scattered information into structured intelligence.
-              Manage investigations, organize digital evidence and
-              discover meaningful connections in one workspace.
+              Turn scattered information into structured intelligence. Manage
+              investigations, organize digital evidence and discover meaningful
+              connections in one workspace.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -269,13 +266,48 @@ function Hero() {
                     aria-label="Illustrative entity relationship diagram"
                     role="img"
                   >
-                    <path d="M220 112 L95 48 M220 112 L355 48 M220 112 L95 180 M220 112 L355 180 M95 48 L355 48 M95 180 L355 180" stroke="#879d69" strokeWidth="1.4" strokeDasharray="5 5" opacity=".7" />
-                    <path d="M95 48 L220 112 L355 180" stroke="#c8fa65" strokeWidth="1.5" opacity=".8" />
+                    <path
+                      d="M220 112 L95 48 M220 112 L355 48 M220 112 L95 180 M220 112 L355 180 M95 48 L355 48 M95 180 L355 180"
+                      stroke="#879d69"
+                      strokeWidth="1.4"
+                      strokeDasharray="5 5"
+                      opacity=".7"
+                    />
+                    <path
+                      d="M95 48 L220 112 L355 180"
+                      stroke="#c8fa65"
+                      strokeWidth="1.5"
+                      opacity=".8"
+                    />
                     <circle cx="220" cy="112" r="37" fill="#c8fa65" />
-                    <circle cx="95" cy="48" r="22" fill="#303a2b" stroke="#a5c56d" />
-                    <circle cx="355" cy="48" r="22" fill="#303a2b" stroke="#a5c56d" />
-                    <circle cx="95" cy="180" r="22" fill="#303a2b" stroke="#a5c56d" />
-                    <circle cx="355" cy="180" r="22" fill="#303a2b" stroke="#a5c56d" />
+                    <circle
+                      cx="95"
+                      cy="48"
+                      r="22"
+                      fill="#303a2b"
+                      stroke="#a5c56d"
+                    />
+                    <circle
+                      cx="355"
+                      cy="48"
+                      r="22"
+                      fill="#303a2b"
+                      stroke="#a5c56d"
+                    />
+                    <circle
+                      cx="95"
+                      cy="180"
+                      r="22"
+                      fill="#303a2b"
+                      stroke="#a5c56d"
+                    />
+                    <circle
+                      cx="355"
+                      cy="180"
+                      r="22"
+                      fill="#303a2b"
+                      stroke="#a5c56d"
+                    />
                     <circle cx="220" cy="112" r="8" fill="#171914" />
                     <circle cx="95" cy="48" r="5" fill="#c8fa65" />
                     <circle cx="355" cy="48" r="5" fill="#c8fa65" />
@@ -345,7 +377,10 @@ function Hero() {
 
 function Platform() {
   return (
-    <section id="platform" className="bg-[#171914] py-24 text-white md:py-32">
+    <section
+      id="platform"
+      className="landing-section-below-fold bg-[#171914] py-24 text-white md:py-32"
+    >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
           <div>
@@ -356,9 +391,9 @@ function Platform() {
           </div>
 
           <p className="max-w-lg text-sm leading-8 text-white/50 lg:justify-self-end">
-            Bring your investigative workflow together. From the
-            first research lead to the final findings, keep every
-            important piece of information connected and organized.
+            Bring your investigative workflow together. From the first research
+            lead to the final findings, keep every important piece of
+            information connected and organized.
           </p>
         </div>
 
@@ -388,18 +423,25 @@ function Platform() {
             return (
               <div
                 key={item.title}
-                className={`rounded-[24px] p-8 md:p-10 ${i === 1
-                  ? "bg-[#c8fa65] text-[#171914]"
-                  : "border border-white/10 bg-white/[0.035]"
-                  }`}
+                className={`rounded-[24px] p-8 md:p-10 ${
+                  i === 1
+                    ? "bg-[#c8fa65] text-[#171914]"
+                    : "border border-white/10 bg-white/[0.035]"
+                }`}
               >
-                <div className={`flex size-12 items-center justify-center rounded-xl ${i === 1 ? "bg-black/10" : "bg-[#c8fa65]/10 text-[#c8fa65]"
-                  }`}>
+                <div
+                  className={`flex size-12 items-center justify-center rounded-xl ${
+                    i === 1 ? "bg-black/10" : "bg-[#c8fa65]/10 text-[#c8fa65]"
+                  }`}
+                >
                   <Icon size={23} />
                 </div>
                 <h3 className="mt-12 text-2xl font-semibold">{item.title}</h3>
-                <p className={`mt-4 text-sm leading-7 ${i === 1 ? "text-black/60" : "text-white/45"
-                  }`}>
+                <p
+                  className={`mt-4 text-sm leading-7 ${
+                    i === 1 ? "text-black/60" : "text-white/45"
+                  }`}
+                >
                   {item.description}
                 </p>
               </div>
@@ -413,7 +455,10 @@ function Platform() {
 
 function Features() {
   return (
-    <section id="features" className="bg-[#f7f7f2] py-24 md:py-32">
+    <section
+      id="features"
+      className="landing-section-below-fold bg-[#f7f7f2] py-24 md:py-32"
+    >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <SectionLabel>THE PLATFORM</SectionLabel>
 
@@ -425,8 +470,8 @@ function Features() {
           </h2>
 
           <p className="max-w-md text-sm leading-8 text-[#777a70]">
-            The essential building blocks of an organized OSINT
-            investigation, designed to work together.
+            The essential building blocks of an organized OSINT investigation,
+            designed to work together.
           </p>
         </div>
 
@@ -477,7 +522,7 @@ function Features() {
 
 function Intelligence() {
   return (
-    <section className="overflow-hidden bg-[#e9eddf] py-24 md:py-32">
+    <section className="landing-section-below-fold overflow-hidden bg-[#e9eddf] py-24 md:py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <div>
@@ -488,9 +533,9 @@ function Intelligence() {
             </h2>
 
             <p className="mt-7 max-w-lg text-sm leading-8 text-[#777b70]">
-              Investigations often involve different people, accounts,
-              websites, documents and events. Bring these pieces
-              together to build a more complete picture.
+              Investigations often involve different people, accounts, websites,
+              documents and events. Bring these pieces together to build a more
+              complete picture.
             </p>
 
             <div className="mt-9 space-y-5">
@@ -533,7 +578,8 @@ function Intelligence() {
             </div>
 
             <div className="relative my-7 h-[330px] overflow-hidden rounded-2xl bg-[#171914]">
-              <div className="absolute inset-0 opacity-20"
+              <div
+                className="absolute inset-0 opacity-20"
                 style={{
                   backgroundImage:
                     "radial-gradient(#c8fa65 0.7px, transparent 0.7px)",
@@ -541,10 +587,19 @@ function Intelligence() {
                 }}
               />
 
-              <svg viewBox="0 0 500 330" className="absolute inset-0 size-full" fill="none" role="img" aria-label="Sample network of connected entities">
+              <svg
+                viewBox="0 0 500 330"
+                className="absolute inset-0 size-full"
+                fill="none"
+                role="img"
+                aria-label="Sample network of connected entities"
+              >
                 <g stroke="#c8fa65" strokeOpacity=".48" strokeWidth="1.5">
                   <path d="M250 160 L95 70 L90 255 L250 160 L405 70 L410 255 L95 70 L405 70" />
-                  <path d="M250 160 L250 42 M250 160 L250 285 M90 255 L410 255" strokeDasharray="5 5" />
+                  <path
+                    d="M250 160 L250 42 M250 160 L250 285 M90 255 L410 255"
+                    strokeDasharray="5 5"
+                  />
                 </g>
                 {[
                   [250, 160, 31],
@@ -556,9 +611,27 @@ function Intelligence() {
                   [250, 285, 16],
                 ].map(([x, y, r], i) => (
                   <g key={i}>
-                    <circle cx={x} cy={y} r={r + 6} fill="#c8fa65" fillOpacity=".08" />
-                    <circle cx={x} cy={y} r={r} fill={i === 0 ? "#c8fa65" : "#30382b"} stroke="#c8fa65" strokeWidth="1.4" />
-                    <circle cx={x} cy={y} r={i === 0 ? 7 : 4} fill={i === 0 ? "#171914" : "#c8fa65"} />
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={r + 6}
+                      fill="#c8fa65"
+                      fillOpacity=".08"
+                    />
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={r}
+                      fill={i === 0 ? "#c8fa65" : "#30382b"}
+                      stroke="#c8fa65"
+                      strokeWidth="1.4"
+                    />
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={i === 0 ? 7 : 4}
+                      fill={i === 0 ? "#171914" : "#c8fa65"}
+                    />
                   </g>
                 ))}
               </svg>
@@ -566,10 +639,18 @@ function Intelligence() {
               <span className="absolute left-1/2 top-[48%] -translate-x-1/2 text-[9px] font-bold text-[#171914]">
                 CASE
               </span>
-              <span className="absolute left-[10%] top-[12%] text-[9px] text-white/50">PERSON</span>
-              <span className="absolute right-[9%] top-[12%] text-[9px] text-white/50">DOMAIN</span>
-              <span className="absolute bottom-[13%] left-[8%] text-[9px] text-white/50">ACCOUNT</span>
-              <span className="absolute bottom-[13%] right-[7%] text-[9px] text-white/50">SOURCE</span>
+              <span className="absolute left-[10%] top-[12%] text-[9px] text-white/50">
+                PERSON
+              </span>
+              <span className="absolute right-[9%] top-[12%] text-[9px] text-white/50">
+                DOMAIN
+              </span>
+              <span className="absolute bottom-[13%] left-[8%] text-[9px] text-white/50">
+                ACCOUNT
+              </span>
+              <span className="absolute bottom-[13%] right-[7%] text-[9px] text-white/50">
+                SOURCE
+              </span>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
@@ -580,7 +661,9 @@ function Intelligence() {
               ].map(([label, value]) => (
                 <div key={label} className="rounded-xl bg-[#eef0e9] p-3">
                   <p className="text-[9px] text-[#85887c]">{label}</p>
-                  <p className="mt-1 text-lg font-bold text-[#24271e]">{value}</p>
+                  <p className="mt-1 text-lg font-bold text-[#24271e]">
+                    {value}
+                  </p>
                 </div>
               ))}
             </div>
@@ -599,22 +682,19 @@ function Workflow() {
     {
       number: "01",
       title: "Start with a case",
-      description:
-        "Create an investigation and define the research context.",
+      description: "Create an investigation and define the research context.",
       icon: Search,
     },
     {
       number: "02",
       title: "Collect information",
-      description:
-        "Organize evidence, sources and relevant entities.",
+      description: "Organize evidence, sources and relevant entities.",
       icon: Layers3,
     },
     {
       number: "03",
       title: "Connect findings",
-      description:
-        "Explore relationships and build investigative context.",
+      description: "Explore relationships and build investigative context.",
       icon: Network,
     },
     {
@@ -627,7 +707,10 @@ function Workflow() {
   ];
 
   return (
-    <section id="workflow" className="bg-[#f7f7f2] py-24 md:py-32">
+    <section
+      id="workflow"
+      className="landing-section-below-fold bg-[#f7f7f2] py-24 md:py-32"
+    >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <SectionLabel>HOW IT WORKS</SectionLabel>
 
@@ -640,10 +723,7 @@ function Workflow() {
             const Icon = step.icon;
 
             return (
-              <div
-                key={step.number}
-                className="border-t border-black/15 pt-7"
-              >
+              <div key={step.number} className="border-t border-black/15 pt-7">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#8caa51]">
                     {step.number}
@@ -688,7 +768,10 @@ function Research() {
   ];
 
   return (
-    <section id="research" className="bg-[#e9eddf] py-24 md:py-32">
+    <section
+      id="research"
+      className="landing-section-below-fold bg-[#e9eddf] py-24 md:py-32"
+    >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
           <div>
@@ -758,7 +841,10 @@ function Research() {
 
 function FAQ() {
   return (
-    <section id="faq" className="bg-[#f7f7f2] py-24 md:py-32">
+    <section
+      id="faq"
+      className="landing-section-below-fold bg-[#f7f7f2] py-24 md:py-32"
+    >
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 md:px-10 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <SectionLabel>GOOD TO KNOW</SectionLabel>
@@ -768,8 +854,8 @@ function FAQ() {
             We've got answers.
           </h2>
           <p className="mt-6 max-w-sm text-sm leading-8 text-[#85877d]">
-            Everything you need to know about the OSINT Engine
-            investigation workspace.
+            Everything you need to know about the OSINT Engine investigation
+            workspace.
           </p>
           <Link
             href="/blogs"
@@ -780,12 +866,21 @@ function FAQ() {
           </Link>
         </div>
 
-        <div className="divide-y divide-black/10 border-t border-black/10">
+        <section
+          aria-labelledby="faq-heading"
+          className="divide-y divide-black/10 border-t border-black/10"
+        >
+          <h2 id="faq-heading" className="sr-only">
+            Frequently asked questions
+          </h2>
           {faqs.map((faq) => (
-            <details key={faq.question} className="group py-6">
+            <details key={faq.question} name="faq" className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-base font-semibold text-[#272920] marker:hidden">
                 {faq.question}
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e9eddf]">
+                <span
+                  aria-hidden="true"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e9eddf]"
+                >
                   <Plus size={16} className="group-open:hidden" />
                   <Minus size={16} className="hidden group-open:block" />
                 </span>
@@ -795,7 +890,7 @@ function FAQ() {
               </p>
             </details>
           ))}
-        </div>
+        </section>
       </div>
     </section>
   );
@@ -803,7 +898,7 @@ function FAQ() {
 
 function FinalCTA() {
   return (
-    <section className="bg-[#f7f7f2] px-5 pb-24 md:px-10 md:pb-32">
+    <section className="landing-section-below-fold bg-[#f7f7f2] px-5 pb-24 md:px-10 md:pb-32">
       <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[30px] bg-[#c8fa65] px-7 py-20 text-center md:px-16 md:py-28">
         <div className="absolute -right-20 -top-32 size-96 rounded-full border border-black/10" />
         <div className="absolute -right-5 -top-16 size-64 rounded-full border border-black/10" />
@@ -821,8 +916,8 @@ function FinalCTA() {
           </h2>
 
           <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-black/60">
-            Bring your research and investigative workflow into
-            one organized workspace with OSINT Engine.
+            Bring your research and investigative workflow into one organized
+            workspace with OSINT Engine.
           </p>
 
           <Link
@@ -840,7 +935,7 @@ function FinalCTA() {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#f7f7f2]">
+    <div className="min-h-screen bg-[#f7f7f2]">
       <Hero />
       <Platform />
       <Features />
@@ -849,6 +944,6 @@ export default function Home() {
       <Research />
       <FAQ />
       <FinalCTA />
-    </main>
+    </div>
   );
 }

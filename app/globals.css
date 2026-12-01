@@ -712,3 +712,39 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* =========================================
+   LANDING PAGE: BELOW-FOLD PERFORMANCE
+========================================= */
+
+/* Skip layout/paint for off-screen landing sections */
+.landing-section-below-fold {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 32rem;
+}
+
+/* =========================================
+   FAQ ACCORDION ANIMATION
+========================================= */
+
+details::details-content {
+  /* Enables block-size transition to and from intrinsic auto size */
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  /* Keeps layout containment constant; prevents jitter from outward margins */
+  contain: layout;
+}
+
+details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    /* Defers content-visibility: hidden until collapse finishes */
+    transition-behavior: allow-discrete;
+  }
+}

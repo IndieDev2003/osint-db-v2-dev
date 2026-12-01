@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getCaseById } from "@/lib/server/cases.server";
+import EntityMap from "@/components/entity/EntityMap";
 
 type Props = {
   params: Promise<{
@@ -51,6 +52,7 @@ async function CaseByIdPage({ params }: Props) {
       <CardContent>
         <PersonTable caseId={id.toString()} />
         <EvidenceTable caseId={id.toString()} />
+        <EntityMap/>
       </CardContent>
     </Card>
   );
