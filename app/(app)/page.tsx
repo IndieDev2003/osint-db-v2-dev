@@ -1,13 +1,11 @@
 import {
   Activity,
   ArrowDownRight,
-  ArrowRight,
   ArrowUpRight,
   BrainCircuit,
   Check,
   Clock3,
   Database,
-  ExternalLink,
   FileSearch,
   Fingerprint,
   FolderKanban,
@@ -18,7 +16,6 @@ import {
   Plus,
   Search,
   ShieldCheck,
-  Terminal,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";

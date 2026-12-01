@@ -1,23 +1,43 @@
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card'
-import { Button } from '../ui/button'
+import Link from "next/link";
+import { Button } from "../ui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../ui/card";
 
-type Props = {}
+type Props = {
+  caseId?: string;
+};
 
-function EntityMap({ }: Props) {
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle>Entity Map</CardTitle>
-                <CardDescription>Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugiat architecto laborum vel?</CardDescription>
-                <CardAction>
-                    <Button>Case Info</Button>
-                </CardAction>
-            </CardHeader>
-            <CardContent>
-
-            </CardContent>
-        </Card>
-    )
+function EntityMap({ caseId }: Props) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Entity Map</CardTitle>
+        <CardDescription>
+          Visualize entities and investigative relationships linked to this case
+          (in development).
+        </CardDescription>
+        {caseId && (
+          <CardAction>
+            <Link href={`/dashboard/cases/${caseId}/graph`}>
+              <Button variant="outline">Open Graph View</Button>
+            </Link>
+          </CardAction>
+        )}
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-muted-foreground">
+          Entity and relationship graph rendering is not yet connected to live
+          case records.
+        </p>
+      </CardContent>
+    </Card>
+  );
 }
 
-export default EntityMap
+export default EntityMap;

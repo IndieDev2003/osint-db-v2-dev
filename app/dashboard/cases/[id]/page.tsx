@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import AddEvidenceDrawer from "@/components/drawers/AddEvidenceDrawer";
 import AddPersonDrawer from "@/components/drawers/AddPersonDrawer";
+import EntityMap from "@/components/entity/EntityMap";
 import EvidenceTable from "@/components/tables/EvidenceTable";
 import PersonTable from "@/components/tables/PersonTable";
 import {
@@ -12,7 +13,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getCaseById } from "@/lib/server/cases.server";
-import EntityMap from "@/components/entity/EntityMap";
 
 type Props = {
   params: Promise<{
@@ -49,10 +49,10 @@ async function CaseByIdPage({ params }: Props) {
           <AddEvidenceDrawer caseId={id} />
         </CardAction>
       </CardHeader>
-      <CardContent>
+      <CardContent className="space-y-6">
         <PersonTable caseId={id.toString()} />
         <EvidenceTable caseId={id.toString()} />
-        <EntityMap/>
+        <EntityMap caseId={id.toString()} />
       </CardContent>
     </Card>
   );

@@ -10,7 +10,7 @@ import {
   deleteBlogFromDB,
   updateBlogInDB,
 } from "@/lib/server/blog.server";
-import { createBlogSchema } from "../schema/blog.schemas";
+import { type CreateBlogInput, createBlogSchema } from "../schema/blog.schemas";
 
 async function getVerifiedUser() {
   const session = await auth.api.getSession({
@@ -28,11 +28,24 @@ async function getVerifiedUser() {
   return session.user;
 }
 
-export async function createBlogAction(input: any) {
+type BlogActionInput = Partial<CreateBlogInput> & {
+  html?: string;
+  text?: string;
+};
+
+export async function createBlogAction(input: BlogActionInput) {
   try {
     const user = await getVerifiedUser();
 
-    const parsed = createBlogSchema.safeParse(input);
+    const parsed = createBlogSchema.safeParse({
+      ...input,
+      contentHtml:
+        typeof input?.contentHtml === "string"
+          ? input.contentHtml
+          : typeof input?.html === "string"
+            ? input.html
+            : "",
+    });
 
     if (!parsed.success) {
       return {
@@ -46,7 +59,7 @@ export async function createBlogAction(input: any) {
       parsed.data,
       user.id,
       user.name || "OSINT Contributor",
-      input.html,
+      parsed.data.contentHtml,
     );
 
     revalidatePath("/blogs");
@@ -72,11 +85,19 @@ export async function createBlogAction(input: any) {
   }
 }
 
-export async function updateBlogAction(id: string, input: any) {
+export async function updateBlogAction(id: string, input: BlogActionInput) {
   try {
     const user = await getVerifiedUser();
 
-    const parsed = createBlogSchema.safeParse(input);
+    const parsed = createBlogSchema.safeParse({
+      ...input,
+      contentHtml:
+        typeof input?.contentHtml === "string"
+          ? input.contentHtml
+          : typeof input?.html === "string"
+            ? input.html
+            : "",
+    });
 
     if (!parsed.success) {
       return {
@@ -86,7 +107,12 @@ export async function updateBlogAction(id: string, input: any) {
       };
     }
 
-    const result = await updateBlogInDB(id, user.id, input as any, input.html);
+    const result = await updateBlogInDB(
+      id,
+      user.id,
+      parsed.data,
+      parsed.data.contentHtml,
+    );
 
     if (!result) {
       return {

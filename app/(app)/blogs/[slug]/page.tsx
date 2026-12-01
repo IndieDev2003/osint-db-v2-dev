@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
@@ -23,9 +22,7 @@ async function getBlog(slug: string) {
   return getBlogBySlug(slug, session?.user?.id);
 }
 
-export async function generateMetadata({
-  params,
-}: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const blog = await getBlog(slug);
 
@@ -43,8 +40,7 @@ export async function generateMetadata({
   const published = blog.status === "published";
 
   const title = blog.seoTitle || blog.title;
-  const description =
-    blog.seoDescription || blog.blogDescription;
+  const description = blog.seoDescription || blog.blogDescription;
 
   return {
     title,
@@ -67,27 +63,19 @@ export async function generateMetadata({
       publishedTime: blog.publishedAt?.toISOString(),
       modifiedTime: blog.updatedAt.toISOString(),
       tags: blog.tags,
-      ...(blog.coverImage
-        ? { images: [blog.coverImage] }
-        : {}),
+      ...(blog.coverImage ? { images: [blog.coverImage] } : {}),
     },
 
     twitter: {
-      card: blog.coverImage
-        ? "summary_large_image"
-        : "summary",
+      card: blog.coverImage ? "summary_large_image" : "summary",
       title,
       description,
-      ...(blog.coverImage
-        ? { images: [blog.coverImage] }
-        : {}),
+      ...(blog.coverImage ? { images: [blog.coverImage] } : {}),
     },
   };
 }
 
-export default async function BlogDetailsPage({
-  params,
-}: Props) {
+export default async function BlogDetailsPage({ params }: Props) {
   const { slug } = await params;
   const blog = await getBlog(slug);
 
@@ -100,11 +88,8 @@ export default async function BlogDetailsPage({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: blog.title,
-    description:
-      blog.seoDescription || blog.blogDescription,
-    image: blog.coverImage
-      ? [blog.coverImage]
-      : undefined,
+    description: blog.seoDescription || blog.blogDescription,
+    image: blog.coverImage ? [blog.coverImage] : undefined,
     datePublished: blog.publishedAt?.toISOString(),
     dateModified: blog.updatedAt.toISOString(),
     author: {
@@ -131,10 +116,7 @@ export default async function BlogDetailsPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(
-              /</g,
-              "\\u003c"
-            ),
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
       )}
@@ -146,10 +128,7 @@ export default async function BlogDetailsPage({
         <div className="mx-auto max-w-6xl">
           {/* Breadcrumb */}
           <div className="mb-12 flex items-center gap-3 text-sm text-neutral-500">
-            <a
-              href="/blogs"
-              className="transition-colors hover:text-black"
-            >
+            <a href="/blogs" className="transition-colors hover:text-black">
               Research
             </a>
 
@@ -181,8 +160,8 @@ export default async function BlogDetailsPage({
               </h2>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-neutral-700 sm:text-base">
-                Explore more OSINT research, investigative
-                methodologies, tools and cybersecurity insights.
+                Explore more OSINT research, investigative methodologies, tools
+                and cybersecurity insights.
               </p>
             </div>
 

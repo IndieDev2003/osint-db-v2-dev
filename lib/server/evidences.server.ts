@@ -8,7 +8,7 @@ import {
   PutObjectCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { ObjectId } from "mongodb";
+import { type Document, ObjectId } from "mongodb";
 import { redirect } from "next/navigation";
 import { db } from "./../config/db";
 import { getR2BucketName, getR2Client } from "./r2.server";
@@ -108,7 +108,28 @@ function isValidContentType(contentType: string): boolean {
   return /^[a-zA-Z0-9!#$&^_.+-]+\/[a-zA-Z0-9!#$&^_.+-]+$/.test(contentType);
 }
 
-function serializeEvidence(evidence: any) {
+function normalizePersonIds(evidence: Document): string[] {
+  const fromArray = Array.isArray(evidence.personIds)
+    ? evidence.personIds
+        .map(serializeId)
+        .filter((id): id is string => Boolean(id))
+    : [];
+
+  if (fromArray.length > 0) {
+    return fromArray;
+  }
+
+  if (Array.isArray(evidence.personId)) {
+    return evidence.personId
+      .map(serializeId)
+      .filter((id): id is string => Boolean(id));
+  }
+
+  const single = serializeId(evidence.personId);
+  return single ? [single] : [];
+}
+
+function serializeEvidence(evidence: Document) {
   return {
     _id: serializeId(evidence._id),
 
@@ -118,9 +139,7 @@ function serializeEvidence(evidence: any) {
       ? evidence.personId.map(serializeId)
       : serializeId(evidence.personId),
 
-    personIds: Array.isArray(evidence.personIds)
-      ? evidence.personIds.map(serializeId)
-      : [],
+    personIds: normalizePersonIds(evidence),
 
     title: evidence.title ?? "",
     description: evidence.description ?? "",
@@ -185,11 +204,23 @@ export async function createEvidenceUploadUrl({
       };
     }
 
-    // 2. Validate case ID
+    // 2. Validate case ID & ownership
     if (!isValidObjectId(caseId)) {
       return {
         success: false,
         message: "Invalid Case ID",
+      };
+    }
+
+    const ownedCase = await db.collection("cases").findOne({
+      _id: new ObjectId(caseId),
+      creatorId: session.user.id,
+    });
+
+    if (!ownedCase) {
+      return {
+        success: false,
+        message: "Case not found or you are not authorized",
       };
     }
 
@@ -281,11 +312,23 @@ export async function addEvidenceWithCaseId({
       };
     }
 
-    // 2. Validate case ID
+    // 2. Validate case ID & ownership
     if (!isValidObjectId(caseId)) {
       return {
         success: false,
         message: "Invalid Case ID",
+      };
+    }
+
+    const ownedCase = await db.collection("cases").findOne({
+      _id: new ObjectId(caseId),
+      creatorId: session.user.id,
+    });
+
+    if (!ownedCase) {
+      return {
+        success: false,
+        message: "Case not found or you are not authorized",
       };
     }
 
@@ -527,10 +570,22 @@ export async function getEvidenceByPersonId({
       };
     }
 
+    const personObjectId = isValidObjectId(personId)
+      ? new ObjectId(personId)
+      : null;
+
     const evidencesList = await db
       .collection(EVIDENCE_COLLECTION)
       .find({
-        personId,
+        createdBy: session.user.id,
+        $or: personObjectId
+          ? [
+              { personId },
+              { personId: personObjectId },
+              { personIds: personId },
+              { personIds: personObjectId },
+            ]
+          : [{ personId }, { personIds: personId }],
       })
       .toArray();
 
@@ -578,6 +633,7 @@ export async function getEvidencebyCaseId({ caseId }: { caseId: string }) {
       .collection(EVIDENCE_COLLECTION)
       .find({
         caseId,
+        createdBy: session.user.id,
       })
       .toArray();
 
@@ -623,6 +679,7 @@ export async function getEvidenceById(evidenceId: string) {
 
     const evidence = await db.collection(EVIDENCE_COLLECTION).findOne({
       _id: new ObjectId(evidenceId),
+      createdBy: session.user.id,
     });
 
     if (!evidence) {
@@ -657,7 +714,7 @@ export async function createEvidenceDownloadUrl(evidenceId: string) {
   try {
     const session = await getSession();
 
-    if (!session) {
+    if (!session?.user?.id) {
       return {
         success: false,
         message: "Unauthorized",
@@ -673,6 +730,7 @@ export async function createEvidenceDownloadUrl(evidenceId: string) {
 
     const evidence = await db.collection("evidences").findOne({
       _id: new ObjectId(evidenceId),
+      createdBy: session.user.id,
     });
 
     if (!evidence?.attachment?.key) {
@@ -740,6 +798,7 @@ export async function deleteEvidenceById(evidenceId: string) {
 
     const evidence = await evidenceTable.findOne({
       _id: new ObjectId(evidenceId),
+      createdBy: session.user.id,
     });
 
     if (!evidence) {
@@ -753,6 +812,7 @@ export async function deleteEvidenceById(evidenceId: string) {
     // Delete database record first.
     await evidenceTable.deleteOne({
       _id: new ObjectId(evidenceId),
+      createdBy: session.user.id,
     });
 
     // Delete associated R2 object.
@@ -814,9 +874,7 @@ export async function getUserEvidences() {
 
         caseId: evidence.caseId?.toString() ?? "",
 
-        personIds: Array.isArray(evidence.personIds)
-          ? evidence.personIds.map((id: ObjectId | string) => id.toString())
-          : [],
+        personIds: normalizePersonIds(evidence),
 
         title: evidence.title ?? "",
         description: evidence.description ?? "",

@@ -9,7 +9,8 @@ export function getR2Client(): S3Client {
     return r2Client;
   }
 
-  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const accountId =
+    process.env.CLOUDFLARE_ACCOUNT_ID || process.env.R2_ACCOUNT_ID;
   const accessKeyId = process.env.R2_ACCESS_KEY_ID;
   const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
 

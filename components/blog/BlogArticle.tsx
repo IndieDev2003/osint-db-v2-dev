@@ -1,4 +1,4 @@
-
+import sanitizeHtml from "sanitize-html";
 import type { BlogDocument } from "@/lib/types/blog.types";
 import BlogArticleActions from "./BlogArticleActions";
 
@@ -6,7 +6,55 @@ type Props = {
   blog: BlogDocument;
 };
 
+const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
+  allowedTags: [
+    ...sanitizeHtml.defaults.allowedTags,
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "img",
+    "s",
+    "u",
+    "pre",
+    "code",
+    "span",
+    "div",
+    "label",
+    "input",
+    "table",
+    "thead",
+    "tbody",
+    "tr",
+    "th",
+    "td",
+  ],
+  allowedAttributes: {
+    ...sanitizeHtml.defaults.allowedAttributes,
+    a: ["href", "name", "target", "rel"],
+    img: ["src", "alt", "title", "width", "height", "class"],
+    input: ["type", "checked", "disabled"],
+    li: ["data-type", "data-checked"],
+    ul: ["data-type"],
+    code: ["class"],
+    pre: ["class"],
+    h1: ["style"],
+    h2: ["style"],
+    h3: ["style"],
+    h4: ["style"],
+    h5: ["style"],
+    h6: ["style"],
+    p: ["style"],
+    th: ["colspan", "rowspan"],
+    td: ["colspan", "rowspan"],
+  },
+  allowedSchemes: ["http", "https", "mailto"],
+};
+
 export default function BlogArticle({ blog }: Props) {
+  const safeHtml = sanitizeHtml(blog.contentHtml, SANITIZE_OPTIONS);
   const date = blog.publishedAt || blog.createdAt;
 
   const readingTime = Math.max(
@@ -71,9 +119,7 @@ export default function BlogArticle({ blog }: Props) {
 
             <span className="hidden h-1 w-1 rounded-full bg-neutral-300 sm:block" />
 
-            <time dateTime={date.toISOString()}>
-              {formattedDate}
-            </time>
+            <time dateTime={date.toISOString()}>{formattedDate}</time>
 
             <span className="hidden h-1 w-1 rounded-full bg-neutral-300 sm:block" />
 
@@ -93,7 +139,7 @@ export default function BlogArticle({ blog }: Props) {
           <figure className="mx-auto max-w-6xl overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#EAEAE3] sm:rounded-[28px]">
             <img
               src={blog.coverImage}
-              alt={`Cover image for ${blog.title}`}
+              alt={blog.title}
               loading="eager"
               fetchPriority="high"
               className="aspect-[16/10] max-h-[680px] w-full object-cover sm:aspect-[16/9]"
@@ -105,8 +151,6 @@ export default function BlogArticle({ blog }: Props) {
       {/* Article body */}
       <section className="px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20">
         <div className="mx-auto  max-w-6xl ">
-         
-
           {/* Main content */}
           <article className="min-w-0">
             <div
@@ -187,7 +231,7 @@ export default function BlogArticle({ blog }: Props) {
                 [&_iframe]:my-8 [&_iframe]:max-w-full
               "
               dangerouslySetInnerHTML={{
-                __html: blog.contentHtml,
+                __html: safeHtml,
               }}
             />
 
@@ -211,8 +255,6 @@ export default function BlogArticle({ blog }: Props) {
               </footer>
             )}
           </article>
-
-         
         </div>
       </section>
     </div>

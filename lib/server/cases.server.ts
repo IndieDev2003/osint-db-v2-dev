@@ -2,9 +2,11 @@
 
 import "server-only";
 
+import { DeleteObjectCommand } from "@aws-sdk/client-s3";
 import { type Document, ObjectId } from "mongodb";
 import { redirect } from "next/navigation";
 import db from "../config/db";
+import { getR2BucketName, getR2Client } from "./r2.server";
 import { getSession } from "./user.server";
 
 export interface AddCaseProps {
@@ -263,14 +265,40 @@ export async function deleteCaseById(id: string) {
       };
     }
 
-    // 2. Delete all persons associated with this case.
+    // 2. Delete all persons associated with this case (handles ObjectId and legacy string caseId).
     const deletedPersons = await personsCollection.deleteMany({
-      caseId: id,
+      caseId: { $in: [caseId, id] },
     });
 
-    // 3. Delete all evidence associated with this case.
+    // 3. Clean up R2 attachments and delete all evidence associated with this case.
+    const caseEvidences = await evidencesCollection
+      .find(
+        { caseId: { $in: [caseId, id] } },
+        { projection: { "attachment.key": 1 } },
+      )
+      .toArray();
+
+    const attachmentKeys = caseEvidences
+      .map((item) => item.attachment?.key)
+      .filter(
+        (key): key is string => typeof key === "string" && key.length > 0,
+      );
+
+    if (attachmentKeys.length > 0) {
+      await Promise.allSettled(
+        attachmentKeys.map((key) =>
+          getR2Client().send(
+            new DeleteObjectCommand({
+              Bucket: getR2BucketName(),
+              Key: key,
+            }),
+          ),
+        ),
+      );
+    }
+
     const deletedEvidences = await evidencesCollection.deleteMany({
-      caseId: id,
+      caseId: { $in: [caseId, id] },
     });
 
     // 4. Delete the case itself.

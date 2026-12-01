@@ -23,8 +23,7 @@ async function ResetPasswordPageWithToken({ params }: Props) {
       <CardHeader>
         <CardTitle>Reset Your Password</CardTitle>
         <CardDescription>
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolorum quis
-          quae nobis?
+          Enter a new password below to regain access to your account.
         </CardDescription>
         <CardAction>
           <Link href={"/login"}>

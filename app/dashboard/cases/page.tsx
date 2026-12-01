@@ -84,7 +84,7 @@ async function CasesPage() {
 
         {/* Cases Table / Empty State */}
         {hasCases ? (
-          <CaseTable cases={cases as any} />
+          <CaseTable cases={cases} />
         ) : (
           <Empty className="min-h-[400px] border border-dashed">
             <EmptyHeader>

@@ -1,28 +1,46 @@
-import { Button } from '@/components/ui/button'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import React from 'react'
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
-type Props = {}
+type Props = {
+  params: Promise<{
+    id: string;
+  }>;
+};
 
-function CaseGraphPage({ }: Props) {
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle>Case Graph</CardTitle>
-                <CardDescription>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed quisquam aliquid reprehenderit!</CardDescription>
-                <CardAction>
-                    <Button>Graph Actions</Button>
-                </CardAction>
-            </CardHeader>
-            <CardContent>
+async function CaseGraphPage({ params }: Props) {
+  const { id } = await params;
 
-            </CardContent>
-            <CardFooter className='space-x-1'>
-                <Button>Footer Action</Button>
-                <Button variant="secondary">Secondary Action</Button>
-            </CardFooter>
-        </Card>
-    )
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Case Relationship Graph</CardTitle>
+        <CardDescription>
+          Interactive entity and relationship mapping for case {id} is currently
+          in development.
+        </CardDescription>
+        <CardAction>
+          <Link href={`/dashboard/cases/${id}`}>
+            <Button variant="outline">Back to Case</Button>
+          </Link>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-muted-foreground">
+          Entity schemas and graph layout types are defined under{" "}
+          <code>lib/types/</code> and will power this view once backend
+          persistence is connected.
+        </p>
+      </CardContent>
+    </Card>
+  );
 }
 
-export default CaseGraphPage
+export default CaseGraphPage;

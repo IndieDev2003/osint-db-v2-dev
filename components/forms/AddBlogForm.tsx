@@ -49,8 +49,8 @@ function slugify(value: string) {
 export default function BlogForm({ blogId, initialValues }: Props) {
   const router = useRouter();
 
-  const [html, setHtml] = useState<string | unknown>("");
-  const [text, setText] = useState<string | unknown>("");
+  const [html, setHtml] = useState<string>(initialValues?.contentHtml ?? "");
+  const [text, setText] = useState<string>("");
 
   const form = useForm({
     defaultValues: initialValues || defaults,
@@ -58,6 +58,7 @@ export default function BlogForm({ blogId, initialValues }: Props) {
     onSubmit: async ({ value }) => {
       const payload = {
         ...value,
+        contentHtml: html,
         html,
         text,
         tags: value.tags.map((tag) => tag.trim()).filter(Boolean),

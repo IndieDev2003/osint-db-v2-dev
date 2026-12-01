@@ -73,7 +73,7 @@ async function UserProfilePage() {
       title: "Persons",
       description: "People linked to investigations",
       icon: Users,
-      href: "/dashboard/persons",
+      href: "/dashboard/person",
       iconStyle: "bg-purple-500/10 text-purple-500",
     },
   ];

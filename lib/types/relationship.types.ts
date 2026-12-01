@@ -1,38 +1,38 @@
-import { ObjectId } from "mongodb";
+import type { ObjectId } from "mongodb";
 
 type RelationshipType =
-    | "OWNS"
-    | "USES"
-    | "WORKS_FOR"
-    | "REGISTERED"
-    | "HOSTED_ON"
-    | "RESOLVES_TO"
-    | "CONNECTED_TO"
-    | "ASSOCIATED_WITH"
-    | "LOCATED_AT"
-    | "COMMUNICATED_WITH"
-    | "CUSTOM";
+  | "OWNS"
+  | "USES"
+  | "WORKS_FOR"
+  | "REGISTERED"
+  | "HOSTED_ON"
+  | "RESOLVES_TO"
+  | "CONNECTED_TO"
+  | "ASSOCIATED_WITH"
+  | "LOCATED_AT"
+  | "COMMUNICATED_WITH"
+  | "CUSTOM";
 
 interface RelationshipDocument {
-    _id: ObjectId;
+  _id: ObjectId;
 
-    sourceEntityId: ObjectId;
-    targetEntityId: ObjectId;
+  sourceEntityId: ObjectId;
+  targetEntityId: ObjectId;
 
-    type: RelationshipType;
-    label?: string;
+  type: RelationshipType;
+  label?: string;
 
-    description?: string;
+  description?: string;
 
-    properties?: Record<string, unknown>;
+  properties?: Record<string, unknown>;
 
-    evidenceIds: ObjectId[];
+  evidenceIds: ObjectId[];
 
-    confidence?: number;
+  confidence?: number;
 
-    createdBy: ObjectId;
-    createdAt: Date;
-    updatedAt: Date;
+  createdBy: ObjectId;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
-export default RelationshipDocument
+export default RelationshipDocument;

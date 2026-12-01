@@ -267,7 +267,7 @@ async function PersonsContent() {
                         </TableCell>
 
                         <TableCell className="text-right">
-                          <Link href={`/dashboard/persons/${person._id}`}>
+                          <Link href={`/dashboard/person/${person._id}`}>
                             <Button variant="outline" size="sm">
                               <Eye className="mr-2 size-4" />
                               View

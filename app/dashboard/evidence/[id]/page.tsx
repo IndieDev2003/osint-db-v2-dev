@@ -37,13 +37,20 @@ async function SingleEvidencePagebyID({ params }: Props) {
     return notFound();
   }
 
-  const evidence = data.evidence as Evidence;
+  const evidence = data.evidence;
+
+  const primaryPersonId =
+    typeof evidence.personId === "string"
+      ? evidence.personId
+      : Array.isArray(evidence.personId)
+        ? (evidence.personId[0] ?? null)
+        : (evidence.personIds?.[0] ?? null);
 
   const [caseAssociated, personAssociated, attachmentResult] =
     await Promise.all([
-      getCaseById(evidence.caseId),
-      evidence.personId
-        ? getPersonWithId(evidence.personId)
+      evidence.caseId ? getCaseById(evidence.caseId) : Promise.resolve(null),
+      primaryPersonId
+        ? getPersonWithId(primaryPersonId)
         : Promise.resolve(null),
       evidence.attachment?.key
         ? createEvidenceDownloadUrl(id)
@@ -317,10 +324,16 @@ async function SingleEvidencePagebyID({ params }: Props) {
               <div className="rounded-lg border p-3">
                 {personAssociated?.person ? (
                   <>
-                    <p className="font-medium">{personAssociated.person._id}</p>
+                    <Link
+                      href={`/dashboard/person/${personAssociated.person._id}`}
+                      className="font-medium text-primary hover:underline"
+                    >
+                      {personAssociated.person.name ||
+                        personAssociated.person._id}
+                    </Link>
 
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Person ID
+                    <p className="mt-1 break-all text-xs text-muted-foreground">
+                      ID: {personAssociated.person._id}
                     </p>
                   </>
                 ) : (
@@ -355,8 +368,8 @@ async function SingleEvidencePagebyID({ params }: Props) {
 
               <div className="flex flex-wrap gap-2">
                 {evidence.tags?.length ? (
-                  evidence.tags.map((tag: string, index: number) => (
-                    <Badge key={index} variant="secondary">
+                  evidence.tags.map((tag: string) => (
+                    <Badge key={tag} variant="secondary">
                       {tag}
                     </Badge>
                   ))
@@ -376,7 +389,9 @@ async function SingleEvidencePagebyID({ params }: Props) {
                 <p className="text-xs text-muted-foreground">Created At</p>
 
                 <p className="text-sm">
-                  {new Date(evidence.createdAt).toLocaleString()}
+                  {evidence.createdAt
+                    ? new Date(evidence.createdAt).toLocaleString()
+                    : "N/A"}
                 </p>
               </div>
 
@@ -384,7 +399,9 @@ async function SingleEvidencePagebyID({ params }: Props) {
                 <p className="text-xs text-muted-foreground">Updated At</p>
 
                 <p className="text-sm">
-                  {new Date(evidence.updatedAt).toLocaleString()}
+                  {evidence.updatedAt
+                    ? new Date(evidence.updatedAt).toLocaleString()
+                    : "N/A"}
                 </p>
               </div>
             </div>

@@ -1,8 +1,10 @@
 "use server";
 
+import { DeleteObjectCommand } from "@aws-sdk/client-s3";
 import { type Document, ObjectId } from "mongodb";
 import { redirect } from "next/navigation";
-import { db } from "../db";
+import { db } from "../config/db";
+import { getR2BucketName, getR2Client } from "./r2.server";
 import { getSession } from "./user.server";
 
 type PersonStatus = "active" | "inactive" | "unknown";
@@ -108,8 +110,21 @@ export async function addPersonWithCaseId({
       };
     }
 
+    const caseObjectId = new ObjectId(caseId);
+    const parentCase = await db.collection("cases").findOne({
+      _id: caseObjectId,
+      creatorId: session.user.id,
+    });
+
+    if (!parentCase) {
+      return {
+        success: false,
+        message: "Case not found or you do not have permission to modify it",
+      };
+    }
+
     const person = {
-      caseId: new ObjectId(caseId),
+      caseId: caseObjectId,
       name: payload.name.trim(),
       role: payload.role?.trim() || "",
       status: payload.status,
@@ -171,6 +186,7 @@ export async function getPersonsByCaseId(caseId: string) {
       .collection("persons")
       .find({
         caseId: new ObjectId(caseId),
+        createdBy: session.user.id,
       })
       .sort({ createdAt: -1 })
       .toArray();
@@ -214,6 +230,7 @@ export async function getPersonWithId(personId: string) {
 
     const person = await db.collection("persons").findOne({
       _id: new ObjectId(personId),
+      createdBy: session.user.id,
     });
 
     if (!person) {
@@ -278,10 +295,11 @@ export async function getUserPersons() {
       .filter((id) => ObjectId.isValid(id))
       .map((id) => new ObjectId(id));
 
-    // Fetch associated cases.
+    // Fetch associated cases owned by the current user.
     const cases = await casesCollection
       .find({
         _id: { $in: validCaseIds },
+        creatorId: session.user.id,
       })
       .project({ title: 1 })
       .toArray();
@@ -353,6 +371,7 @@ export async function deletePersonById(personId: string) {
 
     const person = await personsCollection.findOne({
       _id: personObjectId,
+      createdBy: session.user.id,
     });
 
     if (!person) {
@@ -362,13 +381,45 @@ export async function deletePersonById(personId: string) {
       };
     }
 
-    evidencesCollection.deleteMany({
-      personId: new ObjectId(person._id),
-    });
+    const personEvidenceFilter = {
+      createdBy: session.user.id,
+      $or: [
+        { personId },
+        { personId: personObjectId },
+        { personIds: personId },
+        { personIds: personObjectId },
+      ],
+    };
+
+    const personEvidences = await evidencesCollection
+      .find(personEvidenceFilter, { projection: { "attachment.key": 1 } })
+      .toArray();
+
+    const attachmentKeys = personEvidences
+      .map((item) => item.attachment?.key)
+      .filter(
+        (key): key is string => typeof key === "string" && key.length > 0,
+      );
+
+    if (attachmentKeys.length > 0) {
+      await Promise.allSettled(
+        attachmentKeys.map((key) =>
+          getR2Client().send(
+            new DeleteObjectCommand({
+              Bucket: getR2BucketName(),
+              Key: key,
+            }),
+          ),
+        ),
+      );
+    }
+
+    await evidencesCollection.deleteMany(personEvidenceFilter);
 
     // Delete the person.
     const result = await personsCollection.deleteOne({
       _id: personObjectId,
+      createdBy: session.user.id,
     });
 
     if (result.deletedCount === 0) {
@@ -449,6 +500,7 @@ export async function updatePersonById({
     const result = await db.collection("persons").updateOne(
       {
         _id: new ObjectId(personId),
+        createdBy: session.user.id,
       },
       {
         $set: {

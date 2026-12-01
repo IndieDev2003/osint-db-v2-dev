@@ -1,26 +1,16 @@
-import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { fileTypeFromBuffer } from "file-type";
 import { headers } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 
 import { auth } from "@/lib/auth";
+import { getR2BucketName, getR2Client } from "@/lib/server/r2.server";
 
 export const runtime = "nodejs";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-
-const s3 = new S3Client({
-  region: "auto",
-
-  endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-
-  credentials: {
-    accessKeyId: process.env.R2_ACCESS_KEY_ID!,
-    secretAccessKey: process.env.R2_SECRET_ACCESS_KEY!,
-  },
-});
 
 export async function POST(request: NextRequest) {
   try {
@@ -73,9 +63,9 @@ export async function POST(request: NextRequest) {
 
     const key = `blogs/${session.user.id}/${crypto.randomUUID()}.${detected.ext}`;
 
-    await s3.send(
+    await getR2Client().send(
       new PutObjectCommand({
-        Bucket: process.env.R2_BUCKET_NAME!,
+        Bucket: getR2BucketName(),
         Key: key,
         Body: buffer,
         ContentType: detected.mime,
@@ -84,7 +74,15 @@ export async function POST(request: NextRequest) {
       }),
     );
 
-    const publicUrl = `${process.env.R2_PUBLIC_URL?.replace(/\/$/, "")}/${key}`;
+    const publicBaseUrl = process.env.R2_PUBLIC_URL?.replace(/\/$/, "");
+    if (!publicBaseUrl) {
+      return NextResponse.json(
+        { error: "R2_PUBLIC_URL is not configured." },
+        { status: 500 },
+      );
+    }
+
+    const publicUrl = `${publicBaseUrl}/${key}`;
 
     return NextResponse.json({
       success: true,

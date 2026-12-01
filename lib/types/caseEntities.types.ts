@@ -1,13 +1,13 @@
-import { ObjectId } from "mongodb";
+import type { ObjectId } from "mongodb";
 
 interface CaseEntityDocument {
-    _id: ObjectId;
-    caseId: ObjectId;
-    entityId: ObjectId;
+  _id: ObjectId;
+  caseId: ObjectId;
+  entityId: ObjectId;
 
-    addedBy: ObjectId;
-    notes?: string;
+  addedBy: ObjectId;
+  notes?: string;
 
-    createdAt: Date;
+  createdAt: Date;
 }
-export default CaseEntityDocument
+export default CaseEntityDocument;

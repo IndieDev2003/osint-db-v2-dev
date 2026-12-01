@@ -1,6 +1,5 @@
-
-import Link from "next/link";
 import { ArrowUpRight, Menu, Shield } from "lucide-react";
+import Link from "next/link";
 
 const navigation = [
   { label: "Platform", href: "#platform" },
@@ -52,6 +51,7 @@ export default function BlogHeader() {
         </div>
 
         <button
+          type="button"
           aria-label="Open navigation"
           className="text-white sm:hidden"
         >

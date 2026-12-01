@@ -1,6 +1,9 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Loader2, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { toast } from "sonner";
 import { deleteCaseById } from "@/lib/server/cases.server";
 import {
@@ -21,16 +24,40 @@ type Props = {
 };
 
 function DeleteCaseAlert({ caseId }: Props) {
-  async function deleteCaseHandler(id: string) {
-    const result = await deleteCaseById(id as string);
-    if (!result.success) {
-      toast.error(result.message);
-      return;
+  const queryClient = useQueryClient();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  async function deleteCaseHandler(
+    event: React.MouseEvent<HTMLButtonElement>,
+    id: string,
+  ) {
+    event.preventDefault();
+    setIsDeleting(true);
+
+    try {
+      const result = await deleteCaseById(id);
+      if (!result.success) {
+        toast.error(result.message);
+        return;
+      }
+
+      await queryClient.invalidateQueries({ queryKey: ["user-cases"] });
+      toast.success(result.message, {
+        description: "Case and associated records deleted.",
+      });
+      setOpen(false);
+      router.refresh();
+    } catch {
+      toast.error("Something went wrong while deleting the case.");
+    } finally {
+      setIsDeleting(false);
     }
-    toast.success(result.message, { description: "Case Delete Successfully" });
   }
+
   return (
-    <AlertDialog>
+    <AlertDialog open={open} onOpenChange={isDeleting ? undefined : setOpen}>
       <AlertDialogTrigger
         render={<Button variant={"destructive"} size={"sm"} />}
       >
@@ -40,20 +67,30 @@ function DeleteCaseAlert({ caseId }: Props) {
       <AlertDialogContent size="default">
         <AlertDialogHeader>
           <AlertDialogTitle>
-            Are you Sure You Want To Delete This Case?
+            Are you sure you want to delete this case?
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque totam
-            aut dolorum!
+            This action cannot be undone. All persons and evidence associated
+            with this case will be permanently deleted.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel variant={"outline"}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel variant={"outline"} disabled={isDeleting}>
+            Cancel
+          </AlertDialogCancel>
           <AlertDialogAction
             variant={"destructive"}
-            onClick={() => deleteCaseHandler(caseId as string)}
+            disabled={isDeleting}
+            onClick={(event) => deleteCaseHandler(event, caseId)}
           >
-            Delete
+            {isDeleting ? (
+              <>
+                <Loader2 className="mr-2 size-4 animate-spin" />
+                Deleting...
+              </>
+            ) : (
+              "Delete"
+            )}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

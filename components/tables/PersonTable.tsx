@@ -25,18 +25,7 @@ import {
 type Props = {
   caseId: string;
 };
-type Person = {
-  _id: string;
-  caseId: string;
-  name: string;
-  role: string;
-  status: "active" | "inactive" | "unknown";
-  description: string;
-  tags: string[];
-  createdBy: string;
-  createdAt: string;
-  updatedAt: string;
-};
+
 function PersonTable({ caseId }: Props) {
   const { data, isLoading, error, refetch, isRefetching } = useQuery({
     queryKey: ["persons", caseId],

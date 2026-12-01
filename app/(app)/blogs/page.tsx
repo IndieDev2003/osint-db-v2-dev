@@ -1,6 +1,3 @@
-
-import type { Metadata } from "next";
-import Link from "next/link";
 import {
   ArrowDown,
   ArrowRight,
@@ -9,6 +6,8 @@ import {
   Search,
   ShieldCheck,
 } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
 
 import BlogCard from "@/components/blog/BlogCard";
 // import Header from "@/components/landing/Header";
@@ -75,10 +74,10 @@ export default async function BlogsPage() {
 
             <div className="pb-2 lg:justify-self-end">
               <p className="max-w-lg text-base leading-8 text-[#777a70] md:text-lg">
-                Explore the world of open-source intelligence.
-                Discover investigative methodologies, digital
-                reconnaissance techniques, cybersecurity research
-                and practical insights from the OSINT community.
+                Explore the world of open-source intelligence. Discover
+                investigative methodologies, digital reconnaissance techniques,
+                cybersecurity research and practical insights from the OSINT
+                community.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -143,19 +142,16 @@ export default async function BlogsPage() {
           </div>
 
           <p className="max-w-lg text-sm leading-8 text-white/50 lg:justify-self-end">
-            Intelligence is not just about collecting information.
-            It is about understanding context, validating sources,
-            identifying connections and documenting findings.
-            Our knowledge hub brings these ideas together.
+            Intelligence is not just about collecting information. It is about
+            understanding context, validating sources, identifying connections
+            and documenting findings. Our knowledge hub brings these ideas
+            together.
           </p>
         </div>
       </section>
 
       {/* Articles */}
-      <section
-        id="articles"
-        className="bg-[#f7f7f2] py-24 md:py-32"
-      >
+      <section id="articles" className="bg-[#f7f7f2] py-24 md:py-32">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -168,14 +164,15 @@ export default async function BlogsPage() {
               </h2>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-[#85877d]">
-                Explore articles, technical guides, research and
-                perspectives from the OSINT community.
+                Explore articles, technical guides, research and perspectives
+                from the OSINT community.
               </p>
             </div>
 
             <div className="flex items-center gap-2 text-xs font-medium text-[#85877d]">
               <BookOpen size={16} />
-              {blogs.length} published {blogs.length === 1 ? "article" : "articles"}
+              {blogs.length} published{" "}
+              {blogs.length === 1 ? "article" : "articles"}
             </div>
           </div>
 
@@ -201,8 +198,8 @@ export default async function BlogsPage() {
               </h3>
 
               <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#85877d]">
-                We're preparing research, tutorials and insights.
-                Check back soon for new articles from the OSINT community.
+                We're preparing research, tutorials and insights. Check back
+                soon for new articles from the OSINT community.
               </p>
 
               <Link
@@ -238,9 +235,8 @@ export default async function BlogsPage() {
             <div>
               <p className="text-sm leading-8 text-[#777b70]">
                 Share your OSINT research, investigative methodologies,
-                cybersecurity knowledge and technical discoveries.
-                Help others learn through responsible and well-documented
-                research.
+                cybersecurity knowledge and technical discoveries. Help others
+                learn through responsible and well-documented research.
               </p>
 
               <Link
@@ -252,8 +248,8 @@ export default async function BlogsPage() {
               </Link>
 
               <p className="mt-4 text-xs text-[#92958b]">
-                Registration and account verification may be required
-                before publishing.
+                Registration and account verification may be required before
+                publishing.
               </p>
             </div>
           </div>
@@ -272,8 +268,8 @@ export default async function BlogsPage() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-black/60">
-            Research, investigate and organize your findings
-            with one centralized OSINT workspace.
+            Research, investigate and organize your findings with one
+            centralized OSINT workspace.
           </p>
 
           <Link
