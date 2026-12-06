@@ -38,6 +38,7 @@ async function SingleEvidencePagebyID({ params }: Props) {
   }
 
   const evidence = data.evidence;
+  
 
   const primaryPersonId =
     typeof evidence.personId === "string"
