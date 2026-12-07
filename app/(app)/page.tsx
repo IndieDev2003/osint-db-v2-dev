@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
   title: "OSINT Engine | Open Source Intelligence Platform",
@@ -607,7 +608,7 @@ function Intelligence() {
                   [250, 42, 16],
                   [250, 285, 16],
                 ].map(([x, y, r], i) => (
-                  <g key={i}>
+                  <g key={`${x}-${y}-${r}`}>
                     <circle
                       cx={x}
                       cy={y}
@@ -931,11 +932,58 @@ function FinalCTA() {
 }
 
 export default function Home() {
+  const orgJsonLd = buildOrganizationJsonLd();
+  const websiteJsonLd = buildWebSiteJsonLd();
+
   return (
     <div className="min-h-screen bg-[#f7f7f2]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Hero />
       <Platform />
       <Features />
+      <section className="border-t border-black/10 bg-[#171914] py-16 text-white">
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 px-5 md:flex-row md:items-center md:px-10">
+          <div className="space-y-3">
+            <p className="text-[11px] font-bold tracking-[0.18em] text-[#c8fa65]">
+              INTEGRATED OSINT TOOLKIT
+            </p>
+            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+              15 reconnaissance &amp; analysis tools ready in one suite.
+            </h2>
+            <p className="max-w-2xl text-sm leading-7 text-white/60">
+              Inspect domains, DNS/SPF/DMARC, RDAP registration, IP networks,
+              TLS certificates, HTTP headers, URL redirects, and cryptographic
+              hashes.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/tools"
+              className="inline-flex items-center gap-2 rounded-full bg-[#c8fa65] px-6 py-3.5 text-sm font-bold text-[#171914] transition hover:bg-[#b5eb4f]"
+            >
+              Explore OSINT Tools
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link
+              href="/tools/domain-lookup"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+            >
+              Try Domain Lookup
+            </Link>
+          </div>
+        </div>
+      </section>
       <Intelligence />
       <Workflow />
       <Research />

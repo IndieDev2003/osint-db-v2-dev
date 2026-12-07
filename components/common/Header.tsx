@@ -2,10 +2,11 @@ import { ArrowUpRight, Menu, Shield } from "lucide-react";
 import Link from "next/link";
 
 const links = [
-  { label: "Platform", href: "#platform" },
-  { label: "Features", href: "#features" },
-  { label: "How it works", href: "#workflow" },
-  { label: "Resources", href: "/blogs" },
+  { label: "Tools", href: "/tools" },
+  { label: "Features", href: "/features" },
+  { label: "Blog", href: "/blogs" },
+  { label: "Resources", href: "/resources" },
+  { label: "About", href: "/about" },
 ];
 
 export default function Header() {
@@ -21,7 +22,10 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-9 lg:flex"
+        >
           {links.map((link) => (
             <Link
               key={link.label}
@@ -56,7 +60,7 @@ export default function Header() {
           </summary>
 
           <div className="absolute right-0 top-14 w-64 rounded-2xl border border-black/10 bg-[#f7f7f2] p-4 shadow-xl">
-            <nav className="flex flex-col gap-1">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {links.map((link) => (
                 <Link
                   key={link.label}

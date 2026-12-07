@@ -2,6 +2,7 @@ import { Download, ExternalLink, FileAudio, FileText } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import EvidenceIntegrityCard from "@/components/evidence/EvidenceIntegrityCard";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getCaseById } from "@/lib/server/cases.server";
+import { getEvidenceCustodyLog } from "@/lib/server/custody.server";
 import {
   createEvidenceDownloadUrl,
   getEvidenceById,
@@ -38,7 +40,6 @@ async function SingleEvidencePagebyID({ params }: Props) {
   }
 
   const evidence = data.evidence;
-  
 
   const primaryPersonId =
     typeof evidence.personId === "string"
@@ -47,7 +48,7 @@ async function SingleEvidencePagebyID({ params }: Props) {
         ? (evidence.personId[0] ?? null)
         : (evidence.personIds?.[0] ?? null);
 
-  const [caseAssociated, personAssociated, attachmentResult] =
+  const [caseAssociated, personAssociated, attachmentResult, custodyLog] =
     await Promise.all([
       evidence.caseId ? getCaseById(evidence.caseId) : Promise.resolve(null),
       primaryPersonId
@@ -56,6 +57,7 @@ async function SingleEvidencePagebyID({ params }: Props) {
       evidence.attachment?.key
         ? createEvidenceDownloadUrl(id)
         : Promise.resolve(null),
+      getEvidenceCustodyLog(id),
     ]);
 
   const attachmentUrl = attachmentResult?.success
@@ -408,6 +410,14 @@ async function SingleEvidencePagebyID({ params }: Props) {
             </div>
           </CardContent>
         </Card>
+
+        <EvidenceIntegrityCard
+          evidenceId={id}
+          currentStatus={evidence.status}
+          fileHash={evidence.fileHash}
+          custodyEntries={custodyLog.entries}
+          verification={custodyLog.verification}
+        />
       </CardContent>
     </Card>
   );

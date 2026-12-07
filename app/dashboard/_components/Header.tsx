@@ -1,35 +1,42 @@
+import { Shield } from "lucide-react";
 import Link from "next/link";
 import LogoutButton from "@/components/common/LogoutButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
+const NAV_ITEMS = [
+  { label: "Overview", href: "/dashboard" },
+  { label: "Cases", href: "/dashboard/cases" },
+  { label: "OSINT Tools", href: "/dashboard/tools" },
+  { label: "Entities", href: "/dashboard/entities" },
+  { label: "IOCs", href: "/dashboard/iocs" },
+  { label: "Blogs", href: "/dashboard/blogs" },
+  { label: "Profile", href: "/dashboard/profile" },
+];
+
 function DashboardHeader() {
   return (
     <Card className="py-2">
-      <CardContent className="flex-row justify-between items-center py-1">
+      <CardContent className="flex flex-wrap items-center justify-between gap-3 py-1">
         <Link
           href="/dashboard"
-          className="font-semibold text-lg hover:opacity-80"
+          className="flex items-center gap-2 text-lg font-semibold hover:opacity-80"
         >
-          <span>OSINT Dashboard</span>
+          <Shield className="size-5 text-primary" />
+          <span>OSINT Engine</span>
         </Link>
+
         <nav aria-label="Dashboard navigation">
-          <ul className="flex gap-2 items-center">
-            <li>
-              <Link href="/dashboard/cases">
-                <Button variant="ghost">Cases</Button>
-              </Link>
-            </li>
-            <li>
-              <Link href="/dashboard/blogs">
-                <Button variant="ghost">Blogs</Button>
-              </Link>
-            </li>
-            <li>
-              <Link href="/dashboard/profile">
-                <Button variant="ghost">Profile</Button>
-              </Link>
-            </li>
+          <ul className="flex flex-wrap items-center gap-1">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>
+                  <Button variant="ghost" size="sm">
+                    {item.label}
+                  </Button>
+                </Link>
+              </li>
+            ))}
             <li>
               <LogoutButton />
             </li>

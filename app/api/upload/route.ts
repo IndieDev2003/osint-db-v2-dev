@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 
 import { createEvidenceUploadUrl } from "@/lib/server/evidences.server";
@@ -19,7 +20,9 @@ export async function POST(request: Request) {
       );
     }
 
-    // Reuses your existing auth, validation, and key generation.
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const fileHash = createHash("sha256").update(buffer).digest("hex");
+
     const upload = await createEvidenceUploadUrl({
       caseId,
       fileName: file.name,
@@ -34,7 +37,7 @@ export async function POST(request: Request) {
     const put = await fetch(upload.uploadUrl, {
       method: "PUT",
       headers: { "Content-Type": upload.contentType },
-      body: file,
+      body: buffer,
     });
 
     if (!put.ok) {
@@ -51,6 +54,7 @@ export async function POST(request: Request) {
       success: true,
       key: upload.key,
       contentType: upload.contentType,
+      fileHash,
     });
   } catch (error) {
     console.error("Evidence upload proxy error:", error);

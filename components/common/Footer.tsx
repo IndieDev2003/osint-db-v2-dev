@@ -5,17 +5,19 @@ const groups = [
   {
     title: "Platform",
     links: [
-      { label: "Features", href: "/#features" },
+      { label: "OSINT Tools", href: "/tools" },
+      { label: "Features", href: "/features" },
       { label: "Cases", href: "/dashboard/cases" },
-      { label: "Evidence", href: "/dashboard/evidence" },
       { label: "Dashboard", href: "/dashboard" },
     ],
   },
   {
-    title: "Explore",
+    title: "Knowledge & Trust",
     links: [
       { label: "OSINT Blog", href: "/blogs" },
-      { label: "Research", href: "/blogs" },
+      { label: "Resources", href: "/resources" },
+      { label: "About", href: "/about" },
+      { label: "Privacy Policy", href: "/privacy" },
     ],
   },
   {
@@ -23,6 +25,7 @@ const groups = [
     links: [
       { label: "Login", href: "/login" },
       { label: "Create account", href: "/register" },
+      { label: "Terms of Use", href: "/terms" },
     ],
   },
 ];

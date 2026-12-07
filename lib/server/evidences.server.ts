@@ -11,6 +11,7 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { type Document, ObjectId } from "mongodb";
 import { redirect } from "next/navigation";
 import { db } from "./../config/db";
+import { recordCustodyEvent } from "./custody.server";
 import { getR2BucketName, getR2Client } from "./r2.server";
 import { getSession } from "./user.server";
 
@@ -33,6 +34,7 @@ type EvidencePayload = {
   sourceUrl: string;
   status: "verified" | "unverified" | "under_review";
   tags: string[];
+  fileHash?: string | null;
   attachment?: EvidenceAttachment | null;
 };
 
@@ -479,6 +481,12 @@ export async function addEvidenceWithCaseId({
       };
     }
 
+    const validatedHash =
+      typeof payload.fileHash === "string" &&
+      /^[a-fA-F0-9]{64}$/.test(payload.fileHash.trim())
+        ? payload.fileHash.trim().toLowerCase()
+        : null;
+
     // 9. Prepare evidence document
     const now = new Date();
 
@@ -494,6 +502,10 @@ export async function addEvidenceWithCaseId({
 
       source: payload.source.trim(),
       sourceUrl: payload.sourceUrl.trim(),
+
+      fileHash: validatedHash,
+      mimeType: attachment?.contentType ?? null,
+      fileSize: attachment?.size ?? null,
 
       status: payload.status,
 
@@ -513,10 +525,41 @@ export async function addEvidenceWithCaseId({
     // MongoDB now references the uploaded object.
     uploadedObjectKey = null;
 
+    const evidenceId = result.insertedId.toString();
+
+    await recordCustodyEvent({
+      evidenceId,
+      caseId,
+      actorId: session.user.id,
+      action: "created",
+      fileHash: validatedHash,
+      metadata: {
+        title: evidence.title,
+        type: evidence.type,
+        status: evidence.status,
+      },
+    });
+
+    if (attachment) {
+      await recordCustodyEvent({
+        evidenceId,
+        caseId,
+        actorId: session.user.id,
+        action: "uploaded",
+        fileHash: validatedHash,
+        metadata: {
+          key: attachment.key,
+          fileName: attachment.fileName,
+          contentType: attachment.contentType,
+          size: attachment.size,
+        },
+      });
+    }
+
     return {
       success: true,
       message: "Evidence added successfully",
-      evidenceId: result.insertedId.toString(),
+      evidenceId,
     };
   } catch (error) {
     console.error("Add Evidence Error:", error);
@@ -756,6 +799,18 @@ export async function createEvidenceDownloadUrl(evidenceId: string) {
       expiresIn: 3600,
     });
 
+    await recordCustodyEvent({
+      evidenceId,
+      caseId: String(evidence.caseId ?? ""),
+      actorId: session.user.id,
+      action: "accessed",
+      fileHash:
+        typeof evidence.fileHash === "string" ? evidence.fileHash : null,
+      metadata: {
+        fileName: evidence.attachment.fileName,
+      },
+    });
+
     return {
       success: true,
       downloadUrl,
@@ -808,6 +863,18 @@ export async function deleteEvidenceById(evidenceId: string) {
         code: 404,
       };
     }
+
+    await recordCustodyEvent({
+      evidenceId,
+      caseId: String(evidence.caseId ?? ""),
+      actorId: session.user.id,
+      action: "deleted",
+      fileHash:
+        typeof evidence.fileHash === "string" ? evidence.fileHash : null,
+      metadata: {
+        title: String(evidence.title ?? ""),
+      },
+    });
 
     // Delete database record first.
     await evidenceTable.deleteOne({
@@ -920,6 +987,66 @@ export async function getUserEvidences() {
       success: false,
       message: "Failed to fetch evidences.",
       evidences: [],
+    };
+  }
+}
+
+export async function updateEvidenceStatus(
+  evidenceId: string,
+  status: "verified" | "unverified" | "under_review",
+) {
+  try {
+    const session = await getSession();
+    if (!session?.user?.id) {
+      return { success: false, message: "Unauthorized Access" };
+    }
+
+    if (!isValidObjectId(evidenceId)) {
+      return { success: false, message: "Invalid Evidence ID" };
+    }
+
+    if (!ALLOWED_EVIDENCE_STATUSES.includes(status)) {
+      return { success: false, message: "Invalid status" };
+    }
+
+    const existing = await db.collection(EVIDENCE_COLLECTION).findOne({
+      _id: new ObjectId(evidenceId),
+      createdBy: session.user.id,
+    });
+
+    if (!existing) {
+      return { success: false, message: "Evidence not found" };
+    }
+
+    await db
+      .collection(EVIDENCE_COLLECTION)
+      .updateOne(
+        { _id: new ObjectId(evidenceId), createdBy: session.user.id },
+        { $set: { status, updatedAt: new Date() } },
+      );
+
+    await recordCustodyEvent({
+      evidenceId,
+      caseId: String(existing.caseId ?? ""),
+      actorId: session.user.id,
+      action: status === "verified" ? "verified" : "status_changed",
+      fileHash:
+        typeof existing.fileHash === "string" ? existing.fileHash : null,
+      metadata: {
+        previousStatus: existing.status ?? "unverified",
+        newStatus: status,
+      },
+    });
+
+    return {
+      success: true,
+      message: `Evidence status updated to ${status}.`,
+    };
+  } catch (error) {
+    console.error("Update evidence status error:", error);
+    return {
+      success: false,
+      message: "Failed to update evidence status.",
     };
   }
 }

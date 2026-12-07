@@ -1,17 +1,14 @@
 import {
+  AlertTriangle,
   ArrowRight,
   BookOpen,
   BriefcaseBusiness,
-  File,
   FileSearch,
-  FileX2,
-  Network,
-  Notebook,
-  NotebookIcon,
-  Plus,
+  Fingerprint,
+  Radar,
+  ShieldAlert,
   ShieldCheck,
   Users,
-  Workflow,
 } from "lucide-react";
 import Link from "next/link";
 import AddCaseDrawer from "@/components/drawers/AddCaseDrawer";
@@ -22,354 +19,380 @@ import {
   CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { getDashboardOverview } from "@/lib/server/dashboard.server";
 
-function DashboardPage() {
+export const dynamic = "force-dynamic";
+
+const QUICK_TOOLS = [
+  { slug: "domain-lookup", label: "Domain Intelligence" },
+  { slug: "ip-lookup", label: "IP Intelligence" },
+  { slug: "dns-lookup", label: "DNS & SPF/DMARC" },
+  { slug: "ssl-certificate-checker", label: "SSL/TLS Inspector" },
+  { slug: "http-header-checker", label: "HTTP Security Headers" },
+  { slug: "url-analyzer", label: "URL Redirect & Defang" },
+];
+
+async function DashboardPage() {
+  const overview = await getDashboardOverview();
+  const stats = overview?.stats ?? {
+    totalCases: 0,
+    activeCases: 0,
+    criticalCases: 0,
+    totalEvidence: 0,
+    totalPersons: 0,
+    totalEntities: 0,
+    totalIocs: 0,
+    totalBlogs: 0,
+  };
+
+  const statCards = [
+    {
+      label: "Total Cases",
+      value: stats.totalCases,
+      sub: `${stats.activeCases} active`,
+      icon: BriefcaseBusiness,
+      href: "/dashboard/cases",
+    },
+    {
+      label: "Critical Active",
+      value: stats.criticalCases,
+      sub: "High-priority triage",
+      icon: AlertTriangle,
+      href: "/dashboard/cases",
+    },
+    {
+      label: "Digital Evidence",
+      value: stats.totalEvidence,
+      sub: "SHA-256 & R2 tracked",
+      icon: FileSearch,
+      href: "/dashboard/cases",
+    },
+    {
+      label: "Entities & Persons",
+      value: stats.totalEntities + stats.totalPersons,
+      sub: `${stats.totalEntities} entities · ${stats.totalPersons} persons`,
+      icon: Fingerprint,
+      href: "/dashboard/entities",
+    },
+    {
+      label: "Threat IOCs",
+      value: stats.totalIocs,
+      sub: "Indicators tracked",
+      icon: ShieldAlert,
+      href: "/dashboard/iocs",
+    },
+    {
+      label: "Research Articles",
+      value: stats.totalBlogs,
+      sub: "Drafts & published",
+      icon: BookOpen,
+      href: "/dashboard/blogs",
+    },
+  ];
+
   return (
-    <Card className="space-y-8">
-      {/* Dashboard Header */}
-      <CardHeader className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <Badge variant="secondary">OSINT Workspace</Badge>
-            <Badge variant="outline" className="gap-1">
-              <ShieldCheck className="size-3" />
-              Investigation Platform
-            </Badge>
-          </div>
-
-          <h1 className="text-3xl font-bold tracking-tight">OSINT Dashboard</h1>
-
-          <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Manage investigations, organize evidence, connect entities, and
-            document your research from one centralized workspace.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <Link href={"/dashboard/blogs"}>
-            <Button>
-              <NotebookIcon />
-              Add Blogs
-            </Button>
-          </Link>
-          <Link href={"/dashboard/cases"}>
-            <Button>
-              <File />
-              Add Case
-            </Button>
-          </Link>
-        </div>
-      </CardHeader>
-
-      <CardContent>
-        {/* Welcome / Hero Section */}
-        <Card className="overflow-hidden">
-          <CardContent className="relative p-6 sm:p-8">
-            <div className="absolute -right-16 -top-20 size-64 rounded-full bg-primary/5 blur-3xl" />
-
-            <div className="relative max-w-2xl space-y-4">
-              <Badge variant="outline">Investigation Management</Badge>
-
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                Your investigations, organized in one place.
-              </h2>
-
-              <p className="text-sm leading-6 text-muted-foreground sm:text-base">
-                Build structured investigation cases, collect digital evidence,
-                manage associated persons, and maintain a clear record of your
-                OSINT research.
-              </p>
-
-              <div className="flex flex-wrap gap-3 pt-2">
-                <AddCaseDrawer />
-
-                <Link href="/dashboard/blogs">
-                  <Button variant="outline">
-                    Explore Research Blogs
-                    <ArrowRight className="ml-2 size-4" />
-                  </Button>
-                </Link>
-              </div>
+    <div className="space-y-6">
+      <Card>
+        <CardHeader className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <Badge variant="secondary">OSINT Workspace</Badge>
+              <Badge variant="outline" className="gap-1">
+                <ShieldCheck className="size-3" />
+                Active Session
+              </Badge>
             </div>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Welcome back, {overview?.userName ?? "Researcher"}
+            </h1>
+            <CardDescription>
+              Run OSINT reconnaissance, manage investigations, verify evidence
+              custody, and publish cybersecurity research.
+            </CardDescription>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <AddCaseDrawer />
+            <Link href="/dashboard/tools">
+              <Button variant="outline">
+                <Radar className="mr-1.5 size-4" />
+                Open OSINT Toolkit
+              </Button>
+            </Link>
+          </div>
+        </CardHeader>
+
+        <CardContent>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {statCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <Link key={card.label} href={card.href} className="group">
+                  <Card className="h-full transition-colors group-hover:bg-muted/40">
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center justify-between">
+                        <CardDescription>{card.label}</CardDescription>
+                        <Icon className="size-4 text-muted-foreground" />
+                      </div>
+                      <CardTitle className="text-3xl">{card.value}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-xs text-muted-foreground">
+                        {card.sub}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Quick OSINT Tools */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Radar className="size-5" />
+            Quick Reconnaissance Launchpad
+          </CardTitle>
+          <CardDescription>
+            Launch passive intelligence tools and attach findings directly to an
+            investigation case.
+          </CardDescription>
+          <CardAction>
+            <Link href="/dashboard/tools">
+              <Button variant="outline" size="sm">
+                All 15 Tools
+                <ArrowRight className="ml-1.5 size-4" />
+              </Button>
+            </Link>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {QUICK_TOOLS.map((tool) => (
+              <Link
+                key={tool.slug}
+                href={`/dashboard/tools/${tool.slug}`}
+                className="flex items-center justify-between rounded-lg border p-3 text-sm font-medium transition hover:bg-muted/50"
+              >
+                <span>{tool.label}</span>
+                <ArrowRight className="size-4 text-muted-foreground" />
+              </Link>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Recent Investigations */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Cases</CardTitle>
+            <CardDescription>
+              Latest investigation workspaces updated by you.
+            </CardDescription>
+            <CardAction>
+              <Link href="/dashboard/cases">
+                <Button variant="ghost" size="sm">
+                  View All
+                </Button>
+              </Link>
+            </CardAction>
+          </CardHeader>
+          <CardContent>
+            {!overview?.recentCases.length ? (
+              <p className="text-sm text-muted-foreground">
+                No cases yet. Create your first investigation to begin.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {overview.recentCases.map((c) => (
+                  <Link
+                    key={c._id}
+                    href={`/dashboard/cases/${c._id}`}
+                    className="flex items-center justify-between gap-3 rounded-lg border p-3 transition hover:bg-muted/40"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium">{c.title}</p>
+                      <p className="text-xs text-muted-foreground">
+                        Updated{" "}
+                        {c.updatedAt
+                          ? new Date(c.updatedAt).toLocaleDateString()
+                          : "recently"}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <Badge variant="outline" className="capitalize">
+                        {c.status.replace("_", " ")}
+                      </Badge>
+                      <Badge
+                        variant={
+                          c.priority === "critical" || c.priority === "high"
+                            ? "destructive"
+                            : "secondary"
+                        }
+                        className="capitalize"
+                      >
+                        {c.priority}
+                      </Badge>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
           </CardContent>
         </Card>
 
-        {/* Quick Actions */}
-        <section className="space-y-4">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">
-              Quick Actions
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Start working on your investigation.
-            </p>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <Card className="transition-colors hover:bg-muted/40">
-              <CardHeader>
-                <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Plus className="size-5" />
-                </div>
-
-                <CardTitle className="text-base">Create a Case</CardTitle>
-
-                <CardDescription>
-                  Start a new investigation and organize its details.
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent>
-                <Link href={"/dashboard/cases"}>
-                  <Button>
-                    <FileX2 />
-                    Create Case
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="transition-colors hover:bg-muted/40">
-              <CardHeader>
-                <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <BookOpen className="size-5" />
-                </div>
-
-                <CardTitle className="text-base">Publish Research</CardTitle>
-
-                <CardDescription>
-                  Write and manage OSINT, threat intelligence, and cybersecurity
-                  articles.
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent>
-                <Link href={"/dashboard/blogs"}>
-                  <Button>
-                    <Notebook /> Blogs
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="transition-colors hover:bg-muted/40">
-              <CardHeader>
-                <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <FileSearch className="size-5" />
-                </div>
-
-                <CardTitle className="text-base">
-                  Manage Investigations
-                </CardTitle>
-
-                <CardDescription>
-                  Keep your investigation records and research organized.
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent>
-                <Link href="/dashboard/cases">
-                  <Button variant="outline">
-                    Explore Workspace
-                    <ArrowRight className="ml-2 size-4" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
-
-        {/* Workspace Modules */}
-        <section className="space-y-4">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">
-              Workspace Modules
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              The core components of your OSINT investigation workflow.
-            </p>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <BriefcaseBusiness className="size-5 text-muted-foreground" />
-                  <Badge variant="outline">Cases</Badge>
-                </div>
-
-                <CardTitle className="text-base">Case Management</CardTitle>
-
-                <CardDescription>
-                  Create investigations, track their progress, and organize case
-                  information.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <FileSearch className="size-5 text-muted-foreground" />
-                  <Badge variant="outline">Evidence</Badge>
-                </div>
-
-                <CardTitle className="text-base">Evidence Collection</CardTitle>
-
-                <CardDescription>
-                  Store documents, images, videos, audio, URLs, and other
-                  investigation materials.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <Users className="size-5 text-muted-foreground" />
-                  <Badge variant="outline">Entities</Badge>
-                </div>
-
-                <CardTitle className="text-base">Person Management</CardTitle>
-
-                <CardDescription>
-                  Maintain records of people and their associations with
-                  investigations.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <Network className="size-5 text-muted-foreground" />
-                  <Badge variant="outline">Analysis</Badge>
-                </div>
-
-                <CardTitle className="text-base">
-                  Relationship Analysis
-                </CardTitle>
-
-                <CardDescription>
-                  Organize connections between entities and investigation
-                  information.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </div>
-        </section>
-
-        {/* Research & Documentation */}
-        <section className="grid gap-4 lg:grid-cols-2">
-          <Card>
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <BookOpen className="size-5" />
-                </div>
-
-                <div>
-                  <CardTitle>Research & Knowledge</CardTitle>
-                  <CardDescription>
-                    Share knowledge with the research community.
-                  </CardDescription>
-                </div>
-              </div>
-
-              <CardAction>
-                <Badge variant="secondary">Blog Platform</Badge>
-              </CardAction>
-            </CardHeader>
-
-            <CardContent className="space-y-4">
-              <p className="text-sm leading-6 text-muted-foreground">
-                Document investigation techniques, publish OSINT methodologies,
-                and share knowledge about threat intelligence and cybersecurity.
-              </p>
-
-              <Link href="/dashboard/blogs">
-                <Button variant="outline">
-                  View Blogs
-                  <ArrowRight className="ml-2 size-4" />
+        {/* Recent Tool Executions */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Reconnaissance Queries</CardTitle>
+            <CardDescription>
+              Server-side OSINT lookups executed in your workspace.
+            </CardDescription>
+            <CardAction>
+              <Link href="/dashboard/tools">
+                <Button variant="ghost" size="sm">
+                  Tools Hub
                 </Button>
               </Link>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Workflow className="size-5" />
-                </div>
-
-                <div>
-                  <CardTitle>Investigation Workflow</CardTitle>
-                  <CardDescription>
-                    A structured approach to OSINT research.
-                  </CardDescription>
-                </div>
-              </div>
-            </CardHeader>
-
-            <CardContent>
-              <div className="space-y-4">
-                {[
-                  {
-                    number: "01",
-                    title: "Create a case",
-                    description: "Define the investigation and its objectives.",
-                  },
-                  {
-                    number: "02",
-                    title: "Collect evidence",
-                    description:
-                      "Store and organize relevant research materials.",
-                  },
-                  {
-                    number: "03",
-                    title: "Connect entities",
-                    description:
-                      "Associate people and other investigation data.",
-                  },
-                  {
-                    number: "04",
-                    title: "Document findings",
-                    description: "Record observations and publish research.",
-                  },
-                ].map((step) => (
-                  <div key={step.number} className="flex gap-3">
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-md border text-xs font-semibold text-muted-foreground">
-                      {step.number}
-                    </div>
-
-                    <div className="space-y-1">
-                      <p className="text-sm font-medium">{step.title}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {step.description}
+            </CardAction>
+          </CardHeader>
+          <CardContent>
+            {!overview?.recentExecutions.length ? (
+              <p className="text-sm text-muted-foreground">
+                No recent tool executions logged yet.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {overview.recentExecutions.map((ex) => (
+                  <Link
+                    key={ex._id}
+                    href={`/dashboard/tools/${ex.toolId}?q=${encodeURIComponent(ex.input)}`}
+                    className="flex items-center justify-between gap-3 rounded-lg border p-3 transition hover:bg-muted/40"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <Badge variant="secondary">{ex.toolName}</Badge>
+                        <span className="truncate font-mono text-xs">
+                          {ex.input}
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-xs text-muted-foreground">
+                        {ex.summary}
                       </p>
                     </div>
-                  </div>
+                    <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
+                  </Link>
                 ))}
               </div>
-            </CardContent>
-          </Card>
-        </section>
+            )}
+          </CardContent>
+        </Card>
+      </div>
 
-        {/* Footer */}
-      </CardContent>
-      <CardFooter>
-        <div className="border-t pt-5">
-          <p className="text-center text-xs text-muted-foreground">
-            OSINT Engine · Investigation and Research Management Workspace
-          </p>
-        </div>
-      </CardFooter>
-    </Card>
+      {/* Recent Evidence & Quick Modules */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Evidence</CardTitle>
+            <CardDescription>
+              Latest artifacts with SHA-256 integrity and custody trails.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {!overview?.recentEvidences.length ? (
+              <p className="text-sm text-muted-foreground">
+                No evidence records yet.
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                {overview.recentEvidences.map((ev) => (
+                  <Link
+                    key={ev._id}
+                    href={`/dashboard/evidence/${ev._id}`}
+                    className="flex items-center justify-between gap-3 rounded-lg border p-3 transition hover:bg-muted/40"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium">{ev.title}</p>
+                      <p className="text-xs capitalize text-muted-foreground">
+                        {ev.type}
+                      </p>
+                    </div>
+                    <Badge variant="outline" className="capitalize">
+                      {ev.status.replace("_", " ")}
+                    </Badge>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Workspace Shortcuts</CardTitle>
+            <CardDescription>
+              Jump directly to intelligence repositories and publishing.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-3 sm:grid-cols-2">
+            <Link
+              href="/dashboard/entities"
+              className="flex items-center gap-3 rounded-lg border p-3 hover:bg-muted/40"
+            >
+              <Fingerprint className="size-5 text-primary" />
+              <div>
+                <p className="text-sm font-medium">Entity Intelligence</p>
+                <p className="text-xs text-muted-foreground">
+                  {stats.totalEntities} entities stored
+                </p>
+              </div>
+            </Link>
+            <Link
+              href="/dashboard/iocs"
+              className="flex items-center gap-3 rounded-lg border p-3 hover:bg-muted/40"
+            >
+              <ShieldAlert className="size-5 text-primary" />
+              <div>
+                <p className="text-sm font-medium">IOC Repository</p>
+                <p className="text-xs text-muted-foreground">
+                  {stats.totalIocs} indicators tracked
+                </p>
+              </div>
+            </Link>
+            <Link
+              href="/dashboard/person"
+              className="flex items-center gap-3 rounded-lg border p-3 hover:bg-muted/40"
+            >
+              <Users className="size-5 text-primary" />
+              <div>
+                <p className="text-sm font-medium">Person Profiles</p>
+                <p className="text-xs text-muted-foreground">
+                  {stats.totalPersons} persons tracked
+                </p>
+              </div>
+            </Link>
+            <Link
+              href="/dashboard/blogs"
+              className="flex items-center gap-3 rounded-lg border p-3 hover:bg-muted/40"
+            >
+              <BookOpen className="size-5 text-primary" />
+              <div>
+                <p className="text-sm font-medium">Research Publishing</p>
+                <p className="text-xs text-muted-foreground">
+                  {stats.totalBlogs} articles
+                </p>
+              </div>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
   );
 }
 

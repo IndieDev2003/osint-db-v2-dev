@@ -40,6 +40,7 @@ type EvidencePayload = {
   sourceUrl: string;
   status: "verified" | "unverified" | "under_review";
   tags: string[];
+  fileHash?: string | null;
 };
 
 type EvidenceFormValues = {
@@ -88,9 +89,10 @@ function AddEvidenceForm({ caseId, personId }: Props) {
       file: File | null;
     }) => {
       let attachment: EvidenceAttachment | null = null;
+      let fileHash: string | null = null;
 
       /* =========================================
-         1. UPLOAD FILE TO CLOUDFLARE R2
+         1. HASH & UPLOAD FILE TO CLOUDFLARE R2
       ========================================= */
 
       if (file) {
@@ -100,6 +102,14 @@ function AddEvidenceForm({ caseId, personId }: Props) {
 
         if (file.size > MAX_FILE_SIZE) {
           throw new Error("Maximum file size is 100 MB.");
+        }
+
+        if (typeof window !== "undefined" && window.crypto?.subtle) {
+          const buffer = await file.arrayBuffer();
+          const digest = await window.crypto.subtle.digest("SHA-256", buffer);
+          fileHash = Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
         }
 
         const contentType = file.type || "application/octet-stream";
@@ -172,6 +182,7 @@ function AddEvidenceForm({ caseId, personId }: Props) {
         personId,
         payload: {
           ...payload,
+          fileHash,
           attachment,
         },
       });
