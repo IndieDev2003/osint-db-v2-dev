@@ -30,8 +30,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogs.map((blog) => ({
       url: `${SITE_URL}/blogs/${blog.slug}`,
       lastModified: blog.updatedAt,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
+      changeFrequency: "daily" as const,
+      priority: 0.9,
     })),
   ];
 }
